@@ -214,6 +214,154 @@ body{
   .menu{gap:9px}
   .menu button{padding:14px 11px}
 }
+
+/* ===== TAMPILAN MINIMALIS: KARTU PUTIH TERPUSAT ===== */
+body{
+  background:#f4f5f7;
+  color:#222;
+  font-family:'Montserrat',sans-serif;
+}
+.header{display:none}
+.main{
+  width:calc(100% - 30px);
+  max-width:550px;
+  margin:55px auto;
+  padding:18px 10px 12px;
+  background:#fff;
+  border:1px solid #e8e8e8;
+  border-radius:12px;
+  box-shadow:0 2px 12px rgba(0,0,0,.035);
+}
+.page-title{
+  margin:0;
+  text-align:center;
+  color:#174b78;
+  font-size:14px;
+  font-weight:700;
+  letter-spacing:.1px;
+}
+.page-desc{
+  margin:5px 0 0;
+  padding-bottom:12px;
+  border-bottom:1px solid #e8e8e8;
+  text-align:center;
+  color:#888;
+  font-size:9px;
+  line-height:1.5;
+}
+.menu{
+  display:block;
+  margin:18px 0 14px;
+}
+.menu::before{
+  content:"Pilih Master Data";
+  display:block;
+  margin:0 0 10px;
+  color:#222;
+  font-size:10px;
+  font-weight:700;
+}
+.menu button{
+  display:inline-flex;
+  vertical-align:top;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  width:calc(50% - 5px);
+  min-height:78px;
+  padding:10px 8px;
+  border:1px solid #dedede;
+  border-radius:9px;
+  background:#fff;
+  color:#222;
+  text-align:center;
+  font-size:10px;
+  font-weight:700;
+  transition:border-color .15s, color .15s;
+}
+.menu button + button{margin-left:6px}
+.menu button:hover,
+.menu button.active{
+  border:1px solid #176da7;
+  background:#fff;
+  color:#176da7;
+}
+.menu-icon{
+  margin:0 0 7px;
+  color:#176da7;
+  font-size:19px;
+  line-height:1;
+}
+.panel{
+  padding:15px 0 0;
+  border:0;
+  border-top:1px solid #e8e8e8;
+  border-radius:0;
+  background:#fff;
+}
+.panel-title{
+  margin-bottom:7px;
+  color:#222;
+  font-size:10px;
+  font-weight:700;
+}
+.panel-desc{
+  margin:0 0 10px;
+  padding:0;
+  border:0;
+  text-align:left;
+  color:#888;
+  font-size:9px;
+  line-height:1.6;
+}
+.upload-area{
+  min-height:84px;
+  padding:14px 10px;
+  border:1px dashed #d4d4d4;
+  border-radius:8px;
+  background:#fff;
+}
+.upload-area:hover{
+  border-color:#176da7;
+  background:#fff;
+}
+.upload-icon{
+  margin-bottom:6px;
+  color:#777;
+  font-size:20px;
+}
+.upload-text{font-size:10px;color:#222}
+.upload-info{font-size:9px;color:#888}
+.file-name{font-size:9px}
+.btn{
+  margin-top:9px;
+  padding:11px 12px;
+  border-radius:6px;
+  background:#176da7;
+  font-size:10px;
+}
+.btn:hover{background:#125d91}
+.progress-box{margin-top:15px}
+.progress-label{font-size:9px}
+.status{font-size:10px}
+.footer{
+  margin-top:10px;
+  padding:0 0 2px;
+  color:#888;
+  font-size:9px;
+}
+@media(max-width:600px){
+  .main{
+    width:calc(100% - 24px);
+    margin:24px auto;
+    padding:16px 10px 12px;
+  }
+  .page-title{font-size:13px}
+  .menu{gap:0}
+  .menu button{min-height:76px;padding:9px 5px}
+  .panel{padding-top:13px}
+}
+
 </style>
 </head>
 
@@ -247,6 +395,9 @@ body{
       <span class="menu-icon">▣</span>
       QRIS
     </button>
+    <button id="menuTABUNGAN" onclick="selectMenu('TABUNGAN')"><span class="menu-icon">▤</span>TABUNGAN</button>
+    <button id="menuGIRO" onclick="selectMenu('GIRO')"><span class="menu-icon">▥</span>GIRO</button>
+    <button id="menuDEPOSITO" onclick="selectMenu('DEPOSITO')"><span class="menu-icon">▣</span>DEPOSITO</button>
   </div>
 
   <section class="panel">
@@ -307,7 +458,8 @@ body{
 const API_URLS = {
   EDC: 'https://script.google.com/macros/s/AKfycbzUwHWXrlsjQSnQulHnAPFTWYChxk-WskDH3R7e6WMPlNier3WwSeQgoO6PWfOMFT2p/exec',
 
-  QRIS: 'https://script.google.com/macros/s/AKfycbwgL_wpV9vPBCp5OytrQyqU1g0ttVyyawGfel5HKDXtnhT4EVzOJFA2VgGn6WaRwJX-3Q/exec'
+  QRIS: 'https://script.google.com/macros/s/AKfycbwgL_wpV9vPBCp5OytrQyqU1g0ttVyyawGfel5HKDXtnhT4EVzOJFA2VgGn6WaRwJX-3Q/exec',
+  MASTER: 'https://script.google.com/macros/s/AKfycbzNqLHkrf8-UXmKKp_YLeMdpolKKd4cKW3XEHCbPAHZ-dp8XMbHRvxHGhnQ70Zq54ip/exec'
 };
 
 let currentMenu = 'EDC';
@@ -320,36 +472,25 @@ let currentRequest = null;
 ========================================== */
 
 function selectMenu(menu) {
-
-  if (currentRequest) {
-    alert('Proses upload sedang berjalan. Tunggu sampai selesai.');
-    return;
-  }
-
+  if (currentRequest) { alert('Proses upload sedang berjalan. Tunggu sampai selesai.'); return; }
   currentMenu = menu;
-
-  document.getElementById('menuEDC').classList.toggle('active', menu === 'EDC');
-  document.getElementById('menuQRIS').classList.toggle('active', menu === 'QRIS');
-
-  if (menu === 'EDC') {
-    document.getElementById('panelTitle').textContent = 'GENERATOR EDC MERCHANT';
-    document.getElementById('panelDesc').textContent =
-      'Upload file master EDC Merchant untuk memperbarui database.';
-    document.getElementById('uploadInfo').textContent =
-      'Klik untuk memilih file CSV, XLS, atau XLSX';
-    document.getElementById('fileInput').accept = '.csv,.xls,.xlsx';
-  } else {
-    document.getElementById('panelTitle').textContent = 'GENERATOR QRIS';
-    document.getElementById('panelDesc').textContent =
-      'Upload file CSV master QRIS untuk memperbarui database.';
-    document.getElementById('uploadInfo').textContent =
-      'Klik untuk memilih file CSV';
-    document.getElementById('fileInput').accept = '.csv';
-  }
-
+  ['EDC','QRIS','TABUNGAN','GIRO','DEPOSITO'].forEach(x => {
+    const el = document.getElementById('menu'+x);
+    if (el) el.classList.toggle('active', menu === x);
+  });
+  const cfg = {
+    EDC:['GENERATOR EDC MERCHANT','Upload file master EDC Merchant untuk memperbarui database.','Klik untuk memilih file CSV, XLS, atau XLSX','.csv,.xls,.xlsx'],
+    QRIS:['GENERATOR QRIS','Upload file CSV master QRIS untuk memperbarui database.','Klik untuk memilih file CSV','.csv'],
+    TABUNGAN:['GENERATOR TABUNGAN (DI319)','Upload file Excel DI319 untuk memperbarui master Tabungan.','Klik untuk memilih file Excel (.xlsx)','.xlsx'],
+    GIRO:['GENERATOR GIRO (DI321)','Upload file Excel DI321 untuk memperbarui master Giro.','Klik untuk memilih file Excel (.xlsx)','.xlsx'],
+    DEPOSITO:['GENERATOR DEPOSITO (CI324)','Upload file Excel CI324 untuk memperbarui master Deposito.','Klik untuk memilih file Excel (.xlsx)','.xlsx']
+  }[menu];
+  document.getElementById('panelTitle').textContent = cfg[0];
+  document.getElementById('panelDesc').textContent = cfg[1];
+  document.getElementById('uploadInfo').textContent = cfg[2];
+  document.getElementById('fileInput').accept = cfg[3];
   resetForm();
 }
-
 
 /* ==========================================
    FILE UPLOAD
@@ -362,14 +503,12 @@ function handleFile(input) {
 
   const extension = file.name.split('.').pop().toLowerCase();
 
-  const allowed = currentMenu === 'QRIS'
-    ? ['csv']
-    : ['csv', 'xls', 'xlsx'];
+  const allowed = currentMenu === 'QRIS' ? ['csv'] :
+    ['TABUNGAN','GIRO','DEPOSITO'].includes(currentMenu) ? ['xlsx'] : ['csv','xls','xlsx'];
 
   if (!allowed.includes(extension)) {
-    alert(currentMenu === 'QRIS'
-      ? 'File QRIS harus berformat CSV.'
-      : 'Format file harus CSV, XLS, atau XLSX.');
+    alert(currentMenu === 'QRIS' ? 'File QRIS harus berformat CSV.' :
+      ['TABUNGAN','GIRO','DEPOSITO'].includes(currentMenu) ? 'File harus berformat XLSX.' : 'Format file harus CSV, XLS, atau XLSX.');
 
     input.value = '';
     selectedFile = null;
@@ -425,7 +564,8 @@ async function startUpload() {
       requestId: requestId,
       fileName: selectedFile.name,
       mimeType: selectedFile.type || 'application/octet-stream',
-      fileData: base64
+      fileData: base64,
+      masterType: currentMenu
     };
 
     showProgress(12, 'Mengirim file...');
@@ -536,15 +676,16 @@ function pollStatus(requestId, apiUrl, attempts) {
 
     const status = String(response.status || '').toLowerCase();
 
+    const isNewMaster = ['TABUNGAN','GIRO','DEPOSITO'].includes(currentMenu);
     if (status === 'success' &&
-        (response.done === true || currentMenu === 'QRIS')) {
+        (response.done === true || currentMenu === 'QRIS' || isNewMaster)) {
 
       finishSuccess(response.result || response);
       return;
     }
 
     if (status === 'error' &&
-        (response.done === true || currentMenu === 'QRIS')) {
+        (response.done === true || currentMenu === 'QRIS' || isNewMaster)) {
 
       finishError(response.message || 'Proses gagal.');
       return;
