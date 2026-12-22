@@ -4,586 +4,604 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Master Data Generator - BO KPK</title>
+<title>MASTER DATA GENERATOR - BO KPK</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 * {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
 }
 
 body {
-  font-family: Arial, sans-serif;
-  background: #f2f5fa;
-  color: #172b4d;
+  margin: 0;
+  font-family: 'Montserrat', sans-serif;
   min-height: 100vh;
-}
-
-.header {
-  background: linear-gradient(120deg, #064b9b, #0875d1);
-  color: white;
-  padding: 30px 20px;
-  text-align: center;
-}
-
-.header h1 {
-  font-size: 24px;
-  margin-bottom: 8px;
-}
-
-.header p {
-  font-size: 13px;
-  opacity: .9;
+  background: linear-gradient(135deg,#081b3a,#123d70,#1765a4);
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
 }
 
 .container {
-  max-width: 760px;
-  margin: 30px auto;
-  padding: 0 16px;
+  width: 100%;
+  max-width: 650px;
+  background: #fff;
+  color: #1c2c43;
+  border-radius: 22px;
+  padding: 35px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.25);
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.logo {
+  width: 75px;
+  height: 75px;
+  margin: auto;
+  border-radius: 20px;
+  background: linear-gradient(135deg,#0755a1,#1685d5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 800;
+  font-size: 25px;
+  box-shadow: 0 8px 20px rgba(0,90,180,.25);
+}
+
+h1 {
+  font-size: 22px;
+  font-weight: 800;
+  margin: 20px 0 7px;
+  color: #123b68;
+}
+
+.subtitle {
+  font-size: 12px;
+  color: #8492a5;
+  line-height: 1.6;
 }
 
 .menu {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-  margin-bottom: 20px;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 25px;
 }
 
 .menu button {
-  background: white;
-  color: #31516f;
-  border: 1px solid #d9e1ec;
-  padding: 17px 10px;
-  border-radius: 10px;
-  font-size: 14px;
+  padding: 20px 10px;
+  border: 2px solid #e4edf7;
+  background: #f8fbff;
+  color: #34516e;
+  border-radius: 14px;
   cursor: pointer;
+  font-family: inherit;
+  font-weight: 800;
+  transition: .2s;
+}
+
+.menu button:hover {
+  border-color: #1685d5;
+  transform: translateY(-2px);
 }
 
 .menu button.active {
-  background: #0875d1;
-  color: white;
-  border-color: #0875d1;
+  background: #eaf5ff;
+  border-color: #0875c9;
+  color: #0875c9;
 }
 
-.card {
-  background: white;
-  border-radius: 14px;
-  padding: 25px;
-  box-shadow: 0 5px 25px rgba(0,0,0,.06);
-}
-
-.card h2 {
-  font-size: 19px;
-  margin-bottom: 7px;
-}
-
-.description {
-  font-size: 13px;
-  color: #718096;
-  margin-bottom: 24px;
-  line-height: 1.6;
-}
-
-.field {
-  margin-bottom: 20px;
-}
-
-label {
+.menu-icon {
   display: block;
-  font-size: 13px;
-  font-weight: bold;
+  font-size: 27px;
   margin-bottom: 9px;
 }
 
-select,
-input[type=file] {
-  width: 100%;
-  padding: 13px;
-  border: 1px solid #d9e1ec;
-  border-radius: 8px;
-  background: white;
-  font-size: 14px;
+.panel {
+  border: 1px solid #e5edf5;
+  border-radius: 16px;
+  padding: 23px;
+  background: #fff;
 }
 
-.drop-area {
-  border: 2px dashed #b8cce5;
-  border-radius: 10px;
-  padding: 28px 15px;
-  text-align: center;
+.panel-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: #173f6c;
+  margin-bottom: 7px;
+}
+
+.panel-desc {
+  font-size: 11px;
+  color: #8492a5;
+  margin-bottom: 22px;
+  line-height: 1.6;
+}
+
+.upload-area {
+  border: 2px dashed #bdd3e8;
+  border-radius: 14px;
   background: #f8fbff;
+  padding: 30px 15px;
+  text-align: center;
+  cursor: pointer;
+  transition: .2s;
 }
 
-.drop-area p {
-  color: #718096;
-  font-size: 13px;
-  margin-bottom: 12px;
+.upload-area:hover {
+  border-color: #0875c9;
+  background: #f0f8ff;
 }
 
-button.process {
+.upload-icon {
+  font-size: 35px;
+  margin-bottom: 10px;
+}
+
+.upload-text {
+  font-size: 12px;
+  font-weight: 700;
+  color: #315779;
+}
+
+.upload-info {
+  font-size: 10px;
+  color: #9aa8b7;
+  margin-top: 8px;
+}
+
+#fileInput {
+  display: none;
+}
+
+.file-name {
+  font-size: 11px;
+  color: #0875c9;
+  font-weight: 700;
+  margin-top: 13px;
+  word-break: break-all;
+}
+
+.btn {
   width: 100%;
   border: none;
-  border-radius: 9px;
-  padding: 15px;
-  background: #0875d1;
-  color: white;
-  font-size: 15px;
-  font-weight: bold;
+  border-radius: 11px;
+  background: linear-gradient(135deg,#0866b5,#1688d8);
+  color: #fff;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 12px;
+  padding: 16px;
   cursor: pointer;
+  margin-top: 20px;
+  transition: .2s;
 }
 
-button.process:hover {
-  background: #065eaa;
+.btn:hover {
+  filter: brightness(1.08);
 }
 
-button:disabled {
-  opacity: .55;
+.btn:disabled {
+  opacity: .5;
   cursor: not-allowed;
 }
 
-.progress {
+.progress-box {
   display: none;
   margin-top: 22px;
-  font-size: 13px;
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: #61758b;
+  font-weight: 700;
+  margin-bottom: 9px;
+  gap: 10px;
+}
+
+.progress-track {
+  width: 100%;
+  height: 8px;
+  background: #eaf0f6;
+  border-radius: 20px;
+  overflow: hidden;
 }
 
 .progress-bar {
-  height: 9px;
-  background: #e5edf6;
-  border-radius: 20px;
-  overflow: hidden;
-  margin-top: 10px;
-}
-
-.progress-fill {
-  width: 100%;
+  width: 0%;
   height: 100%;
-  background: #0875d1;
-  animation: loading 1.5s infinite linear;
-}
-
-@keyframes loading {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(100%); }
+  background: linear-gradient(90deg,#0875c9,#36b4ec);
+  border-radius: 20px;
+  transition: width .4s;
 }
 
 .status {
   display: none;
-  margin-top: 20px;
-  padding: 16px;
-  border-radius: 9px;
-  font-size: 13px;
-  line-height: 1.7;
-  overflow-wrap: anywhere;
-}
-
-.success {
-  display: block;
-  background: #e9f8ef;
-  color: #176b38;
-}
-
-.error {
-  display: block;
-  background: #fff0f0;
-  color: #b42318;
-}
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  margin-top: 12px;
-}
-
-.stat {
-  background: rgba(255,255,255,.7);
-  border-radius: 8px;
-  padding: 12px 5px;
-  text-align: center;
-}
-
-.stat strong {
-  display: block;
-  font-size: 20px;
-}
-
-.stat span {
-  font-size: 11px;
-}
-
-.note {
-  background: #fff8e6;
-  border: 1px solid #f1dfad;
-  padding: 12px;
-  border-radius: 8px;
-  font-size: 12px;
-  color: #775b16;
   margin-top: 18px;
-  line-height: 1.6;
+  padding: 15px;
+  border-radius: 11px;
+  font-size: 11px;
+  line-height: 1.7;
+  word-break: break-word;
+}
+
+.status.success {
+  display: block;
+  color: #176b43;
+  background: #e9f8ef;
+  border: 1px solid #c6ebd4;
+}
+
+.status.error {
+  display: block;
+  color: #a32d36;
+  background: #fff0f0;
+  border: 1px solid #f4cccc;
+}
+
+.status.processing {
+  display: block;
+  color: #175b91;
+  background: #edf7ff;
+  border: 1px solid #cce7fa;
+}
+
+.result-link {
+  display: inline-block;
+  margin-top: 10px;
+  color: #0875c9;
+  font-weight: 800;
+  text-decoration: none;
 }
 
 .footer {
   text-align: center;
-  color: #8a98aa;
-  font-size: 12px;
-  padding: 25px;
+  font-size: 9px;
+  color: #a1adba;
+  margin-top: 25px;
 }
 
-@media(max-width:500px) {
-  .card { padding: 18px; }
-  .header h1 { font-size: 20px; }
-  .menu button { font-size: 12px; }
+@media(max-width:480px) {
+  .container {
+    padding: 23px 17px;
+  }
+
+  .menu {
+    gap: 9px;
+  }
+
+  .panel {
+    padding: 17px;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<div class="header">
-  <h1>MASTER DATA GENERATOR</h1>
-  <p>BRI Branch Office Kapas Krampung</p>
-</div>
-
 <div class="container">
 
+  <div class="header">
+    <div class="logo">BRI</div>
+    <h1>MASTER DATA GENERATOR</h1>
+    <div class="subtitle">
+      BANK BRI · BRANCH OFFICE KAPAS KRAMPUNG<br>
+      Sistem Pembaruan Master Data
+    </div>
+  </div>
+
   <div class="menu">
+
     <button id="menuEDC" class="active" onclick="selectMenu('EDC')">
+      <span class="menu-icon">💳</span>
       EDC MERCHANT
     </button>
 
     <button id="menuQRIS" onclick="selectMenu('QRIS')">
+      <span class="menu-icon">📱</span>
       QRIS
     </button>
+
   </div>
 
-  <div class="card">
+  <div class="panel">
 
-    <h2 id="formTitle">Generator EDC Merchant</h2>
-
-    <p class="description" id="formDescription">
-      Upload file laporan EDC untuk memperbarui database merchant.
-    </p>
-
-    <div class="field" id="reportField">
-      <label>Jenis Laporan</label>
-
-      <select id="reportType">
-        <option>Semua Data</option>
-        <option>FMS RITEL</option>
-        <option>FMS CHAIN</option>
-        <option>PARTNERSHIP PROFIT</option>
-        <option>PARTNERSHIP ECOMMERCE</option>
-      </select>
+    <div class="panel-title" id="panelTitle">
+      GENERATOR EDC MERCHANT
     </div>
 
-    <div class="field">
-      <label>Pilih File</label>
+    <div class="panel-desc" id="panelDesc">
+      Upload file master EDC Merchant untuk memperbarui database.
+    </div>
 
-      <div class="drop-area">
-        <p>Format CSV, XLS, XLSX</p>
-
-        <input
-          type="file"
-          id="fileInput"
-          accept=".csv,.xls,.xlsx"
-        >
+    <label class="upload-area" for="fileInput">
+      <div class="upload-icon">📁</div>
+      <div class="upload-text">PILIH FILE DATA</div>
+      <div class="upload-info">
+        Klik untuk memilih CSV, XLS, atau XLSX
       </div>
-    </div>
+      <div class="file-name" id="fileName">
+        Belum ada file dipilih
+      </div>
+    </label>
 
-    <div id="fileInfo"
-      style="display:none;margin-bottom:18px;font-size:13px;color:#0875d1">
-    </div>
+    <input
+      type="file"
+      id="fileInput"
+      accept=".csv,.xls,.xlsx"
+      onchange="handleFile(this)"
+    >
 
-    <button class="process" id="uploadBtn" onclick="uploadFile()">
-      PROSES DATA
+    <button class="btn" id="uploadBtn" onclick="startUpload()">
+      UPDATE DATA
     </button>
 
-    <div class="progress" id="progress">
-      <div id="progressText">Menyiapkan file...</div>
+    <div class="progress-box" id="progressBox">
 
-      <div class="progress-bar">
-        <div class="progress-fill"></div>
+      <div class="progress-label">
+        <span id="progressText">Menyiapkan proses...</span>
+        <span id="progressPercent">0%</span>
       </div>
+
+      <div class="progress-track">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+
     </div>
 
-    <div id="status" class="status"></div>
-
-    <div class="note" id="note">
-      <strong>Perhatian:</strong>
-      Data lama pada sheet Data mulai baris 3 akan diganti dengan data baru.
-      Header baris 2 tetap.
-    </div>
+    <div class="status" id="statusBox"></div>
 
   </div>
 
-</div>
+  <div class="footer">
+    © 2026 BO KAPAS KRAMPUNG · MASTER DATA GENERATOR
+  </div>
 
-<div class="footer">
-  Master Data Generator · BO Kapas Krampung
 </div>
-
-<iframe
-  name="uploadFrame"
-  id="uploadFrame"
-  style="display:none">
-</iframe>
 
 <script>
 
-/* =====================================
-   URL BACKEND
-===================================== */
+/* ==========================================
+   KONFIGURASI BACKEND
+========================================== */
 
 const API_URLS = {
 
-  EDC:
-  "https://script.google.com/macros/s/AKfycbzUwHWXrlsjQSnQulHnAPFTWYChxk-WskDH3R7e6WMPlNier3WwSeQgoO6PWfOMFT2p/exec",
+  EDC: 'https://script.google.com/macros/s/AKfycbzUwHWXrlsjQSnQulHnAPFTWYChxk-WskDH3R7e6WMPlNier3WwSeQgoO6PWfOMFT2p/exec',
 
-  QRIS:
-  "https://script.google.com/macros/s/AKfycbwD3KHejG6GiTcoH3Fuk4_hoLWwhsJSCXcdVF8mlB_3JftyFTDWhei0jAJ1kRuXnZSV2w/exec"
+  QRIS: 'https://script.google.com/macros/s/AKfycbwLKgiI0Bun7zy_pyhZiy97cJodA9v-d4f0FaasP5U60TJo6lDZvuYg5P8LyyrQgIc5mA/exec'
 
 };
 
-
-/* =====================================
-   ELEMENT
-===================================== */
-
-const fileInput = document.getElementById("fileInput");
-const uploadBtn = document.getElementById("uploadBtn");
-const progress = document.getElementById("progress");
-const progressText = document.getElementById("progressText");
-const statusBox = document.getElementById("status");
-
-let currentMenu = "EDC";
+let currentMenu = 'EDC';
+let selectedFile = null;
 let currentRequest = null;
+let progressTimer = null;
 
 
-/* =====================================
+/* ==========================================
    PILIH MENU
-===================================== */
+========================================== */
 
 function selectMenu(menu) {
 
   if (currentRequest) {
-    alert("Tunggu proses upload sampai selesai.");
+    alert('Proses upload sedang berjalan. Tunggu sampai selesai.');
     return;
   }
 
   currentMenu = menu;
 
-  document.getElementById("menuEDC").classList.toggle(
-    "active", menu === "EDC"
+  document.getElementById('menuEDC').classList.toggle(
+    'active',
+    menu === 'EDC'
   );
 
-  document.getElementById("menuQRIS").classList.toggle(
-    "active", menu === "QRIS"
+  document.getElementById('menuQRIS').classList.toggle(
+    'active',
+    menu === 'QRIS'
   );
 
-  const isEDC = menu === "EDC";
+  if (menu === 'EDC') {
 
-  document.getElementById("formTitle").textContent =
-    isEDC ? "Generator EDC Merchant" : "Generator QRIS";
+    document.getElementById('panelTitle').textContent =
+      'GENERATOR EDC MERCHANT';
 
-  document.getElementById("formDescription").textContent =
-    isEDC
-      ? "Upload file laporan EDC untuk memperbarui database merchant."
-      : "Upload file laporan QRIS untuk memperbarui master QRIS.";
+    document.getElementById('panelDesc').textContent =
+      'Upload file master EDC Merchant untuk memperbarui database.';
 
-  document.getElementById("reportField").style.display =
-    isEDC ? "block" : "none";
+  } else {
 
-  document.getElementById("note").innerHTML = isEDC
-    ? "<strong>Perhatian:</strong> Data lama pada sheet Data mulai baris 3 akan diganti dengan data baru. Header baris 2 tetap."
-    : "<strong>Perhatian:</strong> Data lama DATA-H A:K akan dicadangkan ke DATA-DTD A:K sebelum diperbarui. Kolom L yang berisi rumus TIERING tidak disentuh.";
+    document.getElementById('panelTitle').textContent =
+      'GENERATOR QRIS';
 
-  document.getElementById("fileInfo").style.display = "none";
-  fileInput.value = "";
-  statusBox.style.display = "none";
+    document.getElementById('panelDesc').textContent =
+      'Upload file master QRIS untuk memperbarui database.';
+
+  }
+
+  resetForm();
 
 }
 
 
-/* =====================================
-   FILE INFO
-===================================== */
+/* ==========================================
+   FILE UPLOAD
+========================================== */
 
-fileInput.addEventListener("change", function() {
+function handleFile(input) {
 
-  const file = this.files[0];
+  const file = input.files[0];
 
   if (!file) return;
 
-  document.getElementById("fileInfo").style.display = "block";
+  const allowed = ['csv','xls','xlsx'];
 
-  document.getElementById("fileInfo").textContent =
-    "File: " + file.name + " (" + formatSize(file.size) + ")";
+  const extension = file.name
+    .split('.')
+    .pop()
+    .toLowerCase();
 
-});
+  if (!allowed.includes(extension)) {
+
+    alert('Format file harus CSV, XLS, atau XLSX.');
+
+    input.value = '';
+    return;
+
+  }
+
+  selectedFile = file;
+
+  document.getElementById('fileName').textContent =
+    file.name + ' (' + formatSize(file.size) + ')';
+
+  document.getElementById('statusBox').style.display = 'none';
+
+}
 
 
 function formatSize(bytes) {
 
-  if (bytes < 1024) return bytes + " B";
+  if (bytes < 1024) return bytes + ' B';
 
-  if (bytes < 1024 * 1024) {
-    return (bytes / 1024).toFixed(1) + " KB";
+  if (bytes < 1048576) {
+    return (bytes / 1024).toFixed(1) + ' KB';
   }
 
-  return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+  return (bytes / 1048576).toFixed(2) + ' MB';
 
 }
 
 
-/* =====================================
-   UTILITAS
-===================================== */
+/* ==========================================
+   MULAI UPLOAD
+========================================== */
 
-function escapeHtml(value) {
+async function startUpload() {
 
-  return String(value == null ? "" : value).replace(
-    /[&<>"']/g,
-    function(char) {
-      return {
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#039;"
-      }[char];
-    }
-  );
+  if (!selectedFile) {
 
-}
-
-
-function showStatus(message, type) {
-
-  statusBox.className = "status " + type;
-  statusBox.innerHTML = message;
-  statusBox.style.display = "block";
-
-}
-
-
-function makeRequestId() {
-
-  if (window.crypto && crypto.randomUUID) {
-    return crypto.randomUUID().replace(/-/g, "");
-  }
-
-  return Date.now().toString(36) +
-    Math.random().toString(36).slice(2);
-
-}
-
-
-/* =====================================
-   UPLOAD FILE
-===================================== */
-
-function uploadFile() {
-
-  const file = fileInput.files[0];
-
-  if (!file) {
-    showStatus("Silakan pilih file terlebih dahulu.", "error");
+    alert('Silakan pilih file terlebih dahulu.');
     return;
-  }
 
-  if (!/\.(csv|xls|xlsx)$/i.test(file.name)) {
-    showStatus("Format file tidak didukung.", "error");
-    return;
   }
 
   if (currentRequest) return;
 
-  uploadBtn.disabled = true;
-  progress.style.display = "block";
-  statusBox.style.display = "none";
+  const requestId =
+    currentMenu + '_' + Date.now();
 
-  currentRequest = {
-    menu: currentMenu,
-    requestId: makeRequestId()
-  };
+  currentRequest = requestId;
 
-  progressText.textContent = "Membaca file...";
+  const btn = document.getElementById('uploadBtn');
 
-  const reader = new FileReader();
+  btn.disabled = true;
+  btn.textContent = 'MEMPROSES...';
 
-  reader.onload = function(event) {
+  showProgress(5, 'Membaca file...');
 
-    try {
+  showStatus(
+    'processing',
+    'File sedang disiapkan untuk dikirim ke server...'
+  );
 
-      const base64 = event.target.result.split(",")[1];
+  try {
 
-      if (!base64) {
-        throw new Error("Gagal membaca isi file.");
-      }
+    const base64 = await fileToBase64(selectedFile);
 
-      const payload = {
+    if (currentRequest !== requestId) return;
 
-        requestId: currentRequest.requestId,
+    const payload = {
+      requestId: requestId,
+      fileName: selectedFile.name,
+      mimeType: selectedFile.type || 'application/octet-stream',
+      fileData: base64
+    };
 
-        fileName: file.name,
+    showProgress(12, 'Mengirim file...');
 
-        base64: base64
+    submitUpload(
+      API_URLS[currentMenu],
+      payload
+    );
 
-      };
+    pollStatus(requestId, API_URLS[currentMenu], 0);
 
-      // EDC membutuhkan reportType.
-      if (currentMenu === "EDC") {
-        payload.reportType =
-          document.getElementById("reportType").value;
-      }
+  } catch (error) {
 
-      progressText.textContent = "Mengirim file...";
+    finishError(error.message);
 
-      submitUpload(payload, currentMenu);
-
-      progressText.textContent = "Menunggu hasil proses...";
-
-      pollStatus(
-        currentRequest.requestId,
-        currentMenu,
-        0
-      );
-
-    } catch (error) {
-
-      finishError(error.message);
-
-    }
-
-  };
-
-  reader.onerror = function() {
-    finishError("File gagal dibaca.");
-  };
-
-  reader.readAsDataURL(file);
+  }
 
 }
 
 
-/* =====================================
-   KIRIM KE BACKEND
-===================================== */
+/* ==========================================
+   CONVERT FILE KE BASE64
+========================================== */
 
-function submitUpload(payload, menu) {
+function fileToBase64(file) {
 
-  const form = document.createElement("form");
+  return new Promise((resolve, reject) => {
 
-  form.method = "POST";
-  form.action = API_URLS[menu];
-  form.target = "uploadFrame";
-  form.enctype = "application/x-www-form-urlencoded";
-  form.style.display = "none";
+    const reader = new FileReader();
 
-  const input = document.createElement("textarea");
+    reader.onload = () => {
 
-  input.name = "payload";
+      const result = reader.result;
+      const base64 = result.split(',')[1];
+
+      resolve(base64);
+
+    };
+
+    reader.onerror = () => {
+      reject(new Error('Gagal membaca file.'));
+    };
+
+    reader.readAsDataURL(file);
+
+  });
+
+}
+
+
+/* ==========================================
+   KIRIM KE APPS SCRIPT
+   Menggunakan hidden iframe + POST
+========================================== */
+
+function submitUpload(apiUrl, payload) {
+
+  const iframe = document.createElement('iframe');
+
+  iframe.name = 'uploadFrame_' + payload.requestId;
+
+  iframe.style.display = 'none';
+
+  document.body.appendChild(iframe);
+
+  const form = document.createElement('form');
+
+  form.method = 'POST';
+  form.action = apiUrl;
+  form.target = iframe.name;
+  form.style.display = 'none';
+
+  const input = document.createElement('input');
+
+  input.type = 'hidden';
+  input.name = 'payload';
   input.value = JSON.stringify(payload);
 
   form.appendChild(input);
@@ -592,198 +610,264 @@ function submitUpload(payload, menu) {
 
   form.submit();
 
-  form.remove();
+  setTimeout(() => {
+    form.remove();
+  }, 10000);
+
+  setTimeout(() => {
+    iframe.remove();
+  }, 360000);
 
 }
 
 
-/* =====================================
+/* ==========================================
    CEK STATUS JSONP
-===================================== */
+========================================== */
 
-function pollStatus(requestId, menu, attempts) {
+function pollStatus(requestId, apiUrl, attempts) {
 
-  if (
-    !currentRequest ||
-    currentRequest.requestId !== requestId
-  ) {
-    return;
-  }
+  if (currentRequest !== requestId) return;
 
   if (attempts > 150) {
 
     finishError(
-      "Waktu tunggu habis. Periksa spreadsheet sebelum mencoba upload ulang."
+      'Waktu proses habis. Silakan periksa spreadsheet sebelum mencoba ulang.'
     );
 
     return;
 
   }
 
-  progressText.textContent =
-    "Memproses data... (" + (attempts * 2) + " detik)";
+  const callbackName =
+    'generatorCallback_' + requestId.replace(/[^a-zA-Z0-9_]/g,'');
 
-  const callbackName = "generatorStatusCallback";
+  const oldScript = document.getElementById('statusScript');
 
-  window[callbackName] = function(result) {
+  if (oldScript) oldScript.remove();
 
-    if (
-      !currentRequest ||
-      currentRequest.requestId !== requestId
-    ) {
-      return;
-    }
+  window[callbackName] = function(response) {
 
-    if (result && result.pending) {
+    if (currentRequest !== requestId) return;
 
-      setTimeout(function() {
-        pollStatus(requestId, menu, attempts + 1);
-      }, 2000);
+    if (response.status === 'success' && response.done) {
 
+      finishSuccess(response.result || {});
       return;
 
     }
 
-    if (result && result.success) {
+    if (response.status === 'error' && response.done) {
 
-      finishSuccess(result, menu);
-
-    } else {
-
-      finishError(
-        result && result.message
-          ? result.message
-          : "Proses upload gagal."
-      );
+      finishError(response.message || 'Proses gagal.');
+      return;
 
     }
+
+    const message =
+      response.message || 'Sedang memproses data...';
+
+    const percent = Math.min(
+      92,
+      15 + Math.floor(attempts * 0.5)
+    );
+
+    showProgress(percent, message);
+
+    setTimeout(() => {
+      pollStatus(requestId, apiUrl, attempts + 1);
+    }, 2000);
 
   };
 
-  const oldScript = document.getElementById("statusScript");
+  const script = document.createElement('script');
 
-  if (oldScript) {
-    oldScript.remove();
-  }
+  script.id = 'statusScript';
 
-  const script = document.createElement("script");
-
-  script.id = "statusScript";
+  script.src =
+    apiUrl +
+    '?action=status' +
+    '&requestId=' + encodeURIComponent(requestId) +
+    '&callback=' + callbackName +
+    '&_=' + Date.now();
 
   script.onerror = function() {
 
-    setTimeout(function() {
-      pollStatus(requestId, menu, attempts + 1);
-    }, 3000);
+    setTimeout(() => {
+      pollStatus(requestId, apiUrl, attempts + 1);
+    }, 2000);
 
   };
-
-  script.src =
-    API_URLS[menu] +
-    "?callback=" + callbackName +
-    "&requestId=" + encodeURIComponent(requestId) +
-    "&_=" + Date.now();
 
   document.body.appendChild(script);
 
 }
 
 
-/* =====================================
-   SUKSES
-===================================== */
+/* ==========================================
+   PROSES BERHASIL
+========================================== */
 
-function finishSuccess(result, menu) {
+function finishSuccess(result) {
 
   currentRequest = null;
 
-  uploadBtn.disabled = false;
-  progress.style.display = "none";
+  showProgress(100, 'Selesai');
 
-  let detail = "";
+  let message = '<b>PROSES BERHASIL!</b><br><br>';
 
-  if (menu === "EDC") {
+  message += 'Data berhasil diperbarui.<br>';
 
-    detail =
-      "<br>Jenis laporan: " +
-      escapeHtml(result.reportType || "-") +
+  if (result.imported !== undefined) {
+    message += 'Jumlah data masuk: <b>' +
+      Number(result.imported).toLocaleString('id-ID') +
+      '</b><br>';
+  }
 
-      "<br>Sheet: " +
-      escapeHtml(result.sheetName || "Data") +
+  if (result.backupRows !== undefined) {
+    message += 'Data backup: <b>' +
+      Number(result.backupRows).toLocaleString('id-ID') +
+      '</b><br>';
+  }
 
-      "<br>Mulai dari: " +
-      escapeHtml(result.startCell || "A3");
+  if (result.skippedEmpty !== undefined) {
+    message += 'Baris kosong dilewati: <b>' +
+      Number(result.skippedEmpty).toLocaleString('id-ID') +
+      '</b><br>';
+  }
 
-  } else {
+  if (result.sheetName) {
+    message += 'Sheet tujuan: <b>' +
+      escapeHtml(result.sheetName) +
+      '</b><br>';
+  }
 
-    detail =
-      '<div class="stats">' +
+  if (result.backupSheetName) {
+    message += 'Sheet backup: <b>' +
+      escapeHtml(result.backupSheetName) +
+      '</b><br>';
+  }
 
-        '<div class="stat">' +
-          '<strong>' + Number(result.imported || 0) + '</strong>' +
-          '<span>Data baru</span>' +
-        '</div>' +
+  if (result.startCell) {
+    message += 'Mulai dari: <b>' +
+      escapeHtml(result.startCell) +
+      '</b><br>';
+  }
 
-        '<div class="stat">' +
-          '<strong>' + Number(result.backupRows || 0) + '</strong>' +
-          '<span>Data backup</span>' +
-        '</div>' +
+  if (result.spreadsheetUrl) {
 
-        '<div class="stat">' +
-          '<strong>' + Number(result.skippedEmpty || 0) + '</strong>' +
-          '<span>Baris kosong</span>' +
-        '</div>' +
-
-      '</div>' +
-
-      "<br>Backup: " +
-      escapeHtml(result.backupSheet || "DATA-DTD") +
-
-      "<br>Sheet tujuan: " +
-      escapeHtml(result.sheetName || "DATA-H") +
-
-      "<br>Mulai dari: " +
-      escapeHtml(result.startCell || "A2");
+    message +=
+      '<a class="result-link" href="' +
+      escapeHtml(result.spreadsheetUrl) +
+      '" target="_blank" rel="noopener">BUKA SPREADSHEET ↗</a>';
 
   }
 
-  showStatus(
+  showStatus('success', message);
 
-    "<strong>UPDATE BERHASIL!</strong>" +
-
-    detail +
-
-    "<br><br>Menu: " + escapeHtml(menu) +
-
-    "<br>File: " + escapeHtml(result.fileName || "-") +
-
-    '<br><br><a href="' +
-      escapeHtml(result.spreadsheetUrl || "#") +
-      '" target="_blank" rel="noopener">BUKA SPREADSHEET</a>',
-
-    "success"
-
-  );
+  resetButton();
 
 }
 
 
-/* =====================================
-   GAGAL
-===================================== */
+/* ==========================================
+   PROSES GAGAL
+========================================== */
 
 function finishError(message) {
 
   currentRequest = null;
 
-  uploadBtn.disabled = false;
-  progress.style.display = "none";
+  showProgress(0, 'Proses gagal');
 
   showStatus(
-    "<strong>PROSES GAGAL</strong><br>" +
-    escapeHtml(message),
-    "error"
+    'error',
+    '<b>PROSES GAGAL</b><br>' + escapeHtml(message)
   );
+
+  resetButton();
+
+}
+
+
+/* ==========================================
+   TAMPILAN PROGRESS
+========================================== */
+
+function showProgress(percent, message) {
+
+  document.getElementById('progressBox').style.display = 'block';
+
+  document.getElementById('progressBar').style.width =
+    percent + '%';
+
+  document.getElementById('progressPercent').textContent =
+    percent + '%';
+
+  document.getElementById('progressText').textContent =
+    message;
+
+}
+
+
+function showStatus(type, message) {
+
+  const box = document.getElementById('statusBox');
+
+  box.className = 'status ' + type;
+
+  box.innerHTML = message;
+
+  box.style.display = 'block';
+
+}
+
+
+/* ==========================================
+   RESET
+========================================== */
+
+function resetButton() {
+
+  const btn = document.getElementById('uploadBtn');
+
+  btn.disabled = false;
+  btn.textContent = 'UPDATE DATA';
+
+}
+
+
+function resetForm() {
+
+  selectedFile = null;
+
+  document.getElementById('fileInput').value = '';
+
+  document.getElementById('fileName').textContent =
+    'Belum ada file dipilih';
+
+  document.getElementById('progressBox').style.display =
+    'none';
+
+  document.getElementById('statusBox').style.display =
+    'none';
+
+  document.getElementById('progressBar').style.width =
+    '0%';
+
+  resetButton();
+
+}
+
+
+function escapeHtml(value) {
+
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
 
 }
 
