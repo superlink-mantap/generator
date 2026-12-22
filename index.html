@@ -5,315 +5,251 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MASTER DATA GENERATOR - BO KPK</title>
-
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:'Montserrat',sans-serif;
+  background:#f4f6f9;
+  color:#263445;
+  min-height:100vh;
 }
-
-body {
-  margin: 0;
-  font-family: 'Montserrat', sans-serif;
-  min-height: 100vh;
-  background: linear-gradient(135deg,#081b3a,#123d70,#1765a4);
-  color: #fff;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 25px;
+.header{
+  background:#fff;
+  border-bottom:1px solid #e5e9ef;
+  padding:18px 30px;
 }
-
-.container {
-  width: 100%;
-  max-width: 650px;
-  background: #fff;
-  color: #1c2c43;
-  border-radius: 22px;
-  padding: 35px;
-  box-shadow: 0 20px 60px rgba(0,0,0,.25);
+.header-inner{
+  max-width:1100px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  gap:14px;
 }
-
-.header {
-  text-align: center;
-  margin-bottom: 30px;
+.logo{
+  width:43px;height:43px;
+  display:flex;align-items:center;justify-content:center;
+  background:#0875c9;color:white;
+  font-size:15px;font-weight:800;
+  border-radius:8px;
 }
-
-.logo {
-  width: 75px;
-  height: 75px;
-  margin: auto;
-  border-radius: 20px;
-  background: linear-gradient(135deg,#0755a1,#1685d5);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: white;
-  font-weight: 800;
-  font-size: 25px;
-  box-shadow: 0 8px 20px rgba(0,90,180,.25);
+.brand-title{font-size:14px;font-weight:800;color:#183b60}
+.brand-subtitle{font-size:10px;color:#8995a3;margin-top:4px}
+.main{
+  max-width:850px;
+  margin:45px auto;
+  padding:0 20px;
 }
-
-h1 {
-  font-size: 22px;
-  font-weight: 800;
-  margin: 20px 0 7px;
-  color: #123b68;
+.page-title{
+  font-size:23px;
+  font-weight:800;
+  color:#183b60;
+  margin-bottom:8px;
 }
-
-.subtitle {
-  font-size: 12px;
-  color: #8492a5;
-  line-height: 1.6;
+.page-desc{
+  font-size:12px;
+  color:#8793a1;
+  line-height:1.7;
+  margin-bottom:28px;
 }
-
-.menu {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 15px;
-  margin-bottom: 25px;
+.menu{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+  margin-bottom:20px;
 }
-
-.menu button {
-  padding: 20px 10px;
-  border: 2px solid #e4edf7;
-  background: #f8fbff;
-  color: #34516e;
-  border-radius: 14px;
-  cursor: pointer;
-  font-family: inherit;
-  font-weight: 800;
-  transition: .2s;
+.menu button{
+  background:#fff;
+  border:1px solid #e1e6ed;
+  border-radius:9px;
+  padding:17px;
+  text-align:left;
+  cursor:pointer;
+  font-family:inherit;
+  color:#45576b;
+  font-size:12px;
+  font-weight:700;
+  transition:.15s;
 }
-
-.menu button:hover {
-  border-color: #1685d5;
-  transform: translateY(-2px);
+.menu button:hover{border-color:#0875c9}
+.menu button.active{
+  border:1.5px solid #0875c9;
+  background:#f5faff;
+  color:#0875c9;
 }
-
-.menu button.active {
-  background: #eaf5ff;
-  border-color: #0875c9;
-  color: #0875c9;
+.menu-icon{
+  display:block;
+  font-size:21px;
+  margin-bottom:9px;
 }
-
-.menu-icon {
-  display: block;
-  font-size: 27px;
-  margin-bottom: 9px;
+.panel{
+  background:#fff;
+  border:1px solid #e1e6ed;
+  border-radius:9px;
+  padding:25px;
 }
-
-.panel {
-  border: 1px solid #e5edf5;
-  border-radius: 16px;
-  padding: 23px;
-  background: #fff;
+.panel-title{
+  font-size:15px;
+  font-weight:800;
+  color:#183b60;
+  margin-bottom:7px;
 }
-
-.panel-title {
-  font-size: 16px;
-  font-weight: 800;
-  color: #173f6c;
-  margin-bottom: 7px;
+.panel-desc{
+  font-size:11px;
+  color:#8995a3;
+  line-height:1.7;
+  margin-bottom:22px;
 }
-
-.panel-desc {
-  font-size: 11px;
-  color: #8492a5;
-  margin-bottom: 22px;
-  line-height: 1.6;
+.upload-area{
+  display:block;
+  border:1px dashed #b9c8d8;
+  border-radius:8px;
+  padding:28px 15px;
+  text-align:center;
+  cursor:pointer;
+  background:#fafbfd;
+  transition:.15s;
 }
-
-.upload-area {
-  border: 2px dashed #bdd3e8;
-  border-radius: 14px;
-  background: #f8fbff;
-  padding: 30px 15px;
-  text-align: center;
-  cursor: pointer;
-  transition: .2s;
+.upload-area:hover{
+  border-color:#0875c9;
+  background:#f5faff;
 }
-
-.upload-area:hover {
-  border-color: #0875c9;
-  background: #f0f8ff;
+.upload-icon{font-size:27px;margin-bottom:10px}
+.upload-text{
+  font-size:12px;
+  font-weight:700;
+  color:#40566e;
 }
-
-.upload-icon {
-  font-size: 35px;
-  margin-bottom: 10px;
+.upload-info{
+  font-size:10px;
+  color:#9aa5b1;
+  margin-top:7px;
 }
-
-.upload-text {
-  font-size: 12px;
-  font-weight: 700;
-  color: #315779;
+#fileInput{display:none}
+.file-name{
+  font-size:11px;
+  color:#0875c9;
+  font-weight:700;
+  margin-top:12px;
+  overflow-wrap:anywhere;
 }
-
-.upload-info {
-  font-size: 10px;
-  color: #9aa8b7;
-  margin-top: 8px;
+.btn{
+  width:100%;
+  border:0;
+  border-radius:7px;
+  background:#0875c9;
+  color:white;
+  font-family:inherit;
+  font-size:11px;
+  font-weight:800;
+  padding:15px;
+  cursor:pointer;
+  margin-top:18px;
 }
-
-#fileInput {
-  display: none;
+.btn:hover{background:#0665ad}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.progress-box{display:none;margin-top:22px}
+.progress-label{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  font-size:10px;
+  color:#657589;
+  font-weight:700;
+  margin-bottom:9px;
 }
-
-.file-name {
-  font-size: 11px;
-  color: #0875c9;
-  font-weight: 700;
-  margin-top: 13px;
-  word-break: break-all;
+.progress-track{
+  width:100%;height:7px;
+  background:#edf0f4;
+  border-radius:10px;
+  overflow:hidden;
 }
-
-.btn {
-  width: 100%;
-  border: none;
-  border-radius: 11px;
-  background: linear-gradient(135deg,#0866b5,#1688d8);
-  color: #fff;
-  font-family: inherit;
-  font-weight: 800;
-  font-size: 12px;
-  padding: 16px;
-  cursor: pointer;
-  margin-top: 20px;
-  transition: .2s;
+.progress-bar{
+  width:0;height:100%;
+  background:#0875c9;
+  transition:width .3s;
 }
-
-.btn:hover {
-  filter: brightness(1.08);
+.status{
+  display:none;
+  margin-top:18px;
+  padding:14px;
+  border-radius:7px;
+  font-size:11px;
+  line-height:1.8;
+  overflow-wrap:anywhere;
 }
-
-.btn:disabled {
-  opacity: .5;
-  cursor: not-allowed;
+.status.success{
+  display:block;background:#eff9f2;
+  border:1px solid #ccebd5;color:#176b43;
 }
-
-.progress-box {
-  display: none;
-  margin-top: 22px;
+.status.error{
+  display:block;background:#fff2f2;
+  border:1px solid #f1d0d0;color:#a32d36;
 }
-
-.progress-label {
-  display: flex;
-  justify-content: space-between;
-  font-size: 10px;
-  color: #61758b;
-  font-weight: 700;
-  margin-bottom: 9px;
-  gap: 10px;
+.status.processing{
+  display:block;background:#f0f7fd;
+  border:1px solid #d2e6f7;color:#175b91;
 }
-
-.progress-track {
-  width: 100%;
-  height: 8px;
-  background: #eaf0f6;
-  border-radius: 20px;
-  overflow: hidden;
+.result-link{
+  display:inline-block;
+  margin-top:9px;
+  color:#0875c9;
+  font-weight:800;
+  text-decoration:none;
 }
-
-.progress-bar {
-  width: 0%;
-  height: 100%;
-  background: linear-gradient(90deg,#0875c9,#36b4ec);
-  border-radius: 20px;
-  transition: width .4s;
+.footer{
+  text-align:center;
+  color:#a0aab5;
+  font-size:9px;
+  margin-top:25px;
+  padding-bottom:25px;
 }
-
-.status {
-  display: none;
-  margin-top: 18px;
-  padding: 15px;
-  border-radius: 11px;
-  font-size: 11px;
-  line-height: 1.7;
-  word-break: break-word;
-}
-
-.status.success {
-  display: block;
-  color: #176b43;
-  background: #e9f8ef;
-  border: 1px solid #c6ebd4;
-}
-
-.status.error {
-  display: block;
-  color: #a32d36;
-  background: #fff0f0;
-  border: 1px solid #f4cccc;
-}
-
-.status.processing {
-  display: block;
-  color: #175b91;
-  background: #edf7ff;
-  border: 1px solid #cce7fa;
-}
-
-.result-link {
-  display: inline-block;
-  margin-top: 10px;
-  color: #0875c9;
-  font-weight: 800;
-  text-decoration: none;
-}
-
-.footer {
-  text-align: center;
-  font-size: 9px;
-  color: #a1adba;
-  margin-top: 25px;
-}
-
-@media(max-width:480px) {
-  .container {
-    padding: 23px 17px;
-  }
-
-  .menu {
-    gap: 9px;
-  }
-
-  .panel {
-    padding: 17px;
-  }
+@media(max-width:600px){
+  .header{padding:15px 18px}
+  .main{margin:30px auto;padding:0 15px}
+  .page-title{font-size:19px}
+  .panel{padding:18px}
+  .menu{gap:9px}
+  .menu button{padding:14px 11px}
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
-
-  <div class="header">
+<header class="header">
+  <div class="header-inner">
     <div class="logo">BRI</div>
-    <h1>MASTER DATA GENERATOR</h1>
-    <div class="subtitle">
-      BANK BRI · BRANCH OFFICE KAPAS KRAMPUNG<br>
-      Sistem Pembaruan Master Data
+    <div>
+      <div class="brand-title">BANK BRI</div>
+      <div class="brand-subtitle">BRANCH OFFICE KAPAS KRAMPUNG</div>
     </div>
+  </div>
+</header>
+
+<main class="main">
+
+  <div class="page-title">MASTER DATA GENERATOR</div>
+  <div class="page-desc">
+    Sistem pembaruan master data BO Kapas Krampung.
+    Pilih jenis master data, upload file, kemudian klik Update Data.
   </div>
 
   <div class="menu">
-
     <button id="menuEDC" class="active" onclick="selectMenu('EDC')">
-      <span class="menu-icon">💳</span>
+      <span class="menu-icon">▤</span>
       EDC MERCHANT
     </button>
 
     <button id="menuQRIS" onclick="selectMenu('QRIS')">
-      <span class="menu-icon">📱</span>
+      <span class="menu-icon">▣</span>
       QRIS
     </button>
-
   </div>
 
-  <div class="panel">
+  <section class="panel">
 
     <div class="panel-title" id="panelTitle">
       GENERATOR EDC MERCHANT
@@ -324,49 +260,43 @@ h1 {
     </div>
 
     <label class="upload-area" for="fileInput">
-      <div class="upload-icon">📁</div>
+      <div class="upload-icon">↑</div>
       <div class="upload-text">PILIH FILE DATA</div>
-      <div class="upload-info">
-        Klik untuk memilih CSV, XLS, atau XLSX
+      <div class="upload-info" id="uploadInfo">
+        Klik untuk memilih file CSV, XLS, atau XLSX
       </div>
       <div class="file-name" id="fileName">
         Belum ada file dipilih
       </div>
     </label>
 
-    <input
-      type="file"
-      id="fileInput"
+    <input type="file" id="fileInput"
       accept=".csv,.xls,.xlsx"
-      onchange="handleFile(this)"
-    >
+      onchange="handleFile(this)">
 
     <button class="btn" id="uploadBtn" onclick="startUpload()">
       UPDATE DATA
     </button>
 
     <div class="progress-box" id="progressBox">
-
       <div class="progress-label">
         <span id="progressText">Menyiapkan proses...</span>
         <span id="progressPercent">0%</span>
       </div>
-
       <div class="progress-track">
         <div class="progress-bar" id="progressBar"></div>
       </div>
-
     </div>
 
     <div class="status" id="statusBox"></div>
 
-  </div>
+  </section>
 
   <div class="footer">
     © 2026 BO KAPAS KRAMPUNG · MASTER DATA GENERATOR
   </div>
 
-</div>
+</main>
 
 <script>
 
@@ -375,17 +305,14 @@ h1 {
 ========================================== */
 
 const API_URLS = {
-
   EDC: 'https://script.google.com/macros/s/AKfycbzUwHWXrlsjQSnQulHnAPFTWYChxk-WskDH3R7e6WMPlNier3WwSeQgoO6PWfOMFT2p/exec',
 
-  QRIS: 'https://script.google.com/macros/s/AKfycbxVLnuK3WSX1jLj_vvUD-i11XSmlEF02Uwzz_M-omYSN-thJOXuGoSMtbifnfEp1N3atQ/exec'
-
+  QRIS: 'https://script.google.com/macros/s/AKfycbwgL_wpV9vPBCp5OytrQyqU1g0ttVyyawGfel5HKDXtnhT4EVzOJFA2VgGn6WaRwJX-3Q/exec'
 };
 
 let currentMenu = 'EDC';
 let selectedFile = null;
 let currentRequest = null;
-let progressTimer = null;
 
 
 /* ==========================================
@@ -401,36 +328,26 @@ function selectMenu(menu) {
 
   currentMenu = menu;
 
-  document.getElementById('menuEDC').classList.toggle(
-    'active',
-    menu === 'EDC'
-  );
-
-  document.getElementById('menuQRIS').classList.toggle(
-    'active',
-    menu === 'QRIS'
-  );
+  document.getElementById('menuEDC').classList.toggle('active', menu === 'EDC');
+  document.getElementById('menuQRIS').classList.toggle('active', menu === 'QRIS');
 
   if (menu === 'EDC') {
-
-    document.getElementById('panelTitle').textContent =
-      'GENERATOR EDC MERCHANT';
-
+    document.getElementById('panelTitle').textContent = 'GENERATOR EDC MERCHANT';
     document.getElementById('panelDesc').textContent =
       'Upload file master EDC Merchant untuk memperbarui database.';
-
+    document.getElementById('uploadInfo').textContent =
+      'Klik untuk memilih file CSV, XLS, atau XLSX';
+    document.getElementById('fileInput').accept = '.csv,.xls,.xlsx';
   } else {
-
-    document.getElementById('panelTitle').textContent =
-      'GENERATOR QRIS';
-
+    document.getElementById('panelTitle').textContent = 'GENERATOR QRIS';
     document.getElementById('panelDesc').textContent =
-      'Upload file master QRIS untuk memperbarui database.';
-
+      'Upload file CSV master QRIS untuk memperbarui database.';
+    document.getElementById('uploadInfo').textContent =
+      'Klik untuk memilih file CSV';
+    document.getElementById('fileInput').accept = '.csv';
   }
 
   resetForm();
-
 }
 
 
@@ -441,23 +358,23 @@ function selectMenu(menu) {
 function handleFile(input) {
 
   const file = input.files[0];
-
   if (!file) return;
 
-  const allowed = ['csv','xls','xlsx'];
+  const extension = file.name.split('.').pop().toLowerCase();
 
-  const extension = file.name
-    .split('.')
-    .pop()
-    .toLowerCase();
+  const allowed = currentMenu === 'QRIS'
+    ? ['csv']
+    : ['csv', 'xls', 'xlsx'];
 
   if (!allowed.includes(extension)) {
-
-    alert('Format file harus CSV, XLS, atau XLSX.');
+    alert(currentMenu === 'QRIS'
+      ? 'File QRIS harus berformat CSV.'
+      : 'Format file harus CSV, XLS, atau XLSX.');
 
     input.value = '';
+    selectedFile = null;
+    document.getElementById('fileName').textContent = 'Belum ada file dipilih';
     return;
-
   }
 
   selectedFile = file;
@@ -466,20 +383,12 @@ function handleFile(input) {
     file.name + ' (' + formatSize(file.size) + ')';
 
   document.getElementById('statusBox').style.display = 'none';
-
 }
 
-
 function formatSize(bytes) {
-
   if (bytes < 1024) return bytes + ' B';
-
-  if (bytes < 1048576) {
-    return (bytes / 1024).toFixed(1) + ' KB';
-  }
-
+  if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
   return (bytes / 1048576).toFixed(2) + ' MB';
-
 }
 
 
@@ -490,30 +399,21 @@ function formatSize(bytes) {
 async function startUpload() {
 
   if (!selectedFile) {
-
     alert('Silakan pilih file terlebih dahulu.');
     return;
-
   }
 
   if (currentRequest) return;
 
-  const requestId =
-    currentMenu + '_' + Date.now();
-
+  const requestId = currentMenu + '_' + Date.now();
   currentRequest = requestId;
 
   const btn = document.getElementById('uploadBtn');
-
   btn.disabled = true;
   btn.textContent = 'MEMPROSES...';
 
   showProgress(5, 'Membaca file...');
-
-  showStatus(
-    'processing',
-    'File sedang disiapkan untuk dikirim ke server...'
-  );
+  showStatus('processing', 'File sedang disiapkan untuk dikirim ke server...');
 
   try {
 
@@ -530,19 +430,12 @@ async function startUpload() {
 
     showProgress(12, 'Mengirim file...');
 
-    submitUpload(
-      API_URLS[currentMenu],
-      payload
-    );
-
+    submitUpload(API_URLS[currentMenu], payload);
     pollStatus(requestId, API_URLS[currentMenu], 0);
 
   } catch (error) {
-
     finishError(error.message);
-
   }
-
 }
 
 
@@ -557,12 +450,8 @@ function fileToBase64(file) {
     const reader = new FileReader();
 
     reader.onload = () => {
-
       const result = reader.result;
-      const base64 = result.split(',')[1];
-
-      resolve(base64);
-
+      resolve(result.split(',')[1]);
     };
 
     reader.onerror = () => {
@@ -570,59 +459,45 @@ function fileToBase64(file) {
     };
 
     reader.readAsDataURL(file);
-
   });
-
 }
 
 
 /* ==========================================
    KIRIM KE APPS SCRIPT
-   Menggunakan hidden iframe + POST
+   HIDDEN IFRAME + POST
 ========================================== */
 
 function submitUpload(apiUrl, payload) {
 
   const iframe = document.createElement('iframe');
-
   iframe.name = 'uploadFrame_' + payload.requestId;
-
   iframe.style.display = 'none';
-
   document.body.appendChild(iframe);
 
   const form = document.createElement('form');
-
   form.method = 'POST';
   form.action = apiUrl;
   form.target = iframe.name;
   form.style.display = 'none';
 
   const input = document.createElement('input');
-
   input.type = 'hidden';
   input.name = 'payload';
   input.value = JSON.stringify(payload);
 
   form.appendChild(input);
-
   document.body.appendChild(form);
-
   form.submit();
 
-  setTimeout(() => {
-    form.remove();
-  }, 10000);
-
-  setTimeout(() => {
-    iframe.remove();
-  }, 360000);
-
+  setTimeout(() => form.remove(), 10000);
+  setTimeout(() => iframe.remove(), 360000);
 }
 
 
 /* ==========================================
    CEK STATUS JSONP
+   Mendukung respons EDC dan QRIS
 ========================================== */
 
 function pollStatus(requestId, apiUrl, attempts) {
@@ -630,58 +505,64 @@ function pollStatus(requestId, apiUrl, attempts) {
   if (currentRequest !== requestId) return;
 
   if (attempts > 150) {
-
     finishError(
       'Waktu proses habis. Silakan periksa spreadsheet sebelum mencoba ulang.'
     );
-
     return;
-
   }
 
   const callbackName =
-    'generatorCallback_' + requestId.replace(/[^a-zA-Z0-9_]/g,'');
+    'generatorCallback_' + requestId.replace(/[^a-zA-Z0-9_]/g, '');
 
   const oldScript = document.getElementById('statusScript');
-
   if (oldScript) oldScript.remove();
 
   window[callbackName] = function(response) {
 
     if (currentRequest !== requestId) return;
 
-    if (response.status === 'success' && response.done) {
-
-      finishSuccess(response.result || {});
+    if (!response) {
+      retryStatus(requestId, apiUrl, attempts);
       return;
-
     }
 
-    if (response.status === 'error' && response.done) {
+    /*
+      EDC lama:
+      status = success/error dan done = true
+
+      QRIS terbaru:
+      status = success/error/processing
+    */
+
+    const status = String(response.status || '').toLowerCase();
+
+    if (status === 'success' &&
+        (response.done === true || currentMenu === 'QRIS')) {
+
+      finishSuccess(response.result || response);
+      return;
+    }
+
+    if (status === 'error' &&
+        (response.done === true || currentMenu === 'QRIS')) {
 
       finishError(response.message || 'Proses gagal.');
       return;
-
     }
 
     const message =
       response.message || 'Sedang memproses data...';
 
-    const percent = Math.min(
-      92,
-      15 + Math.floor(attempts * 0.5)
-    );
+    const percent = Math.min(92, 15 + Math.floor(attempts * 0.5));
 
     showProgress(percent, message);
 
     setTimeout(() => {
       pollStatus(requestId, apiUrl, attempts + 1);
     }, 2000);
-
   };
 
   const script = document.createElement('script');
-
   script.id = 'statusScript';
 
   script.src =
@@ -692,15 +573,19 @@ function pollStatus(requestId, apiUrl, attempts) {
     '&_=' + Date.now();
 
   script.onerror = function() {
-
-    setTimeout(() => {
-      pollStatus(requestId, apiUrl, attempts + 1);
-    }, 2000);
-
+    retryStatus(requestId, apiUrl, attempts);
   };
 
   document.body.appendChild(script);
+}
 
+function retryStatus(requestId, apiUrl, attempts) {
+
+  if (currentRequest !== requestId) return;
+
+  setTimeout(() => {
+    pollStatus(requestId, apiUrl, attempts + 1);
+  }, 2000);
 }
 
 
@@ -715,12 +600,17 @@ function finishSuccess(result) {
   showProgress(100, 'Selesai');
 
   let message = '<b>PROSES BERHASIL!</b><br><br>';
-
   message += 'Data berhasil diperbarui.<br>';
 
   if (result.imported !== undefined) {
     message += 'Jumlah data masuk: <b>' +
       Number(result.imported).toLocaleString('id-ID') +
+      '</b><br>';
+  }
+
+  if (result.totalData !== undefined) {
+    message += 'Jumlah data: <b>' +
+      Number(result.totalData).toLocaleString('id-ID') +
       '</b><br>';
   }
 
@@ -755,18 +645,14 @@ function finishSuccess(result) {
   }
 
   if (result.spreadsheetUrl) {
-
     message +=
       '<a class="result-link" href="' +
       escapeHtml(result.spreadsheetUrl) +
       '" target="_blank" rel="noopener">BUKA SPREADSHEET ↗</a>';
-
   }
 
   showStatus('success', message);
-
   resetButton();
-
 }
 
 
@@ -786,7 +672,6 @@ function finishError(message) {
   );
 
   resetButton();
-
 }
 
 
@@ -797,29 +682,18 @@ function finishError(message) {
 function showProgress(percent, message) {
 
   document.getElementById('progressBox').style.display = 'block';
-
-  document.getElementById('progressBar').style.width =
-    percent + '%';
-
-  document.getElementById('progressPercent').textContent =
-    percent + '%';
-
-  document.getElementById('progressText').textContent =
-    message;
-
+  document.getElementById('progressBar').style.width = percent + '%';
+  document.getElementById('progressPercent').textContent = percent + '%';
+  document.getElementById('progressText').textContent = message;
 }
-
 
 function showStatus(type, message) {
 
   const box = document.getElementById('statusBox');
 
   box.className = 'status ' + type;
-
   box.innerHTML = message;
-
   box.style.display = 'block';
-
 }
 
 
@@ -833,32 +707,25 @@ function resetButton() {
 
   btn.disabled = false;
   btn.textContent = 'UPDATE DATA';
-
 }
-
 
 function resetForm() {
 
   selectedFile = null;
 
   document.getElementById('fileInput').value = '';
-
-  document.getElementById('fileName').textContent =
-    'Belum ada file dipilih';
-
-  document.getElementById('progressBox').style.display =
-    'none';
-
-  document.getElementById('statusBox').style.display =
-    'none';
-
-  document.getElementById('progressBar').style.width =
-    '0%';
+  document.getElementById('fileName').textContent = 'Belum ada file dipilih';
+  document.getElementById('progressBox').style.display = 'none';
+  document.getElementById('statusBox').style.display = 'none';
+  document.getElementById('progressBar').style.width = '0%';
 
   resetButton();
-
 }
 
+
+/* ==========================================
+   ESCAPE HTML
+========================================== */
 
 function escapeHtml(value) {
 
@@ -868,7 +735,6 @@ function escapeHtml(value) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#039;');
-
 }
 
 </script>
