@@ -143,6 +143,15 @@ h1{font:800 19px 'Plus Jakarta Sans',sans-serif;letter-spacing:-.45px;margin:0;c
         </svg>
         <span class="menu-name">AVG RINCIAN UNIT</span>
       </button>
+
+      <button id="menuAVG_KONSOLIDASI" onclick="selectMenu('AVG_KONSOLIDASI')">
+        <svg viewBox="0 0 24 24">
+          <path d="M4 5h16v14H4z"/>
+          <path d="M8 9h8M8 13h8M8 17h8"/>
+          <path d="M16 3v4M14 5h4"/>
+        </svg>
+        <span class="menu-name">AVG KONSOLIDASI</span>
+      </button>
     </nav>
 
     <section class="panel">
@@ -203,7 +212,7 @@ const API_URLS={
 
  PINJAMAN_MIKRO:'https://script.google.com/macros/s/AKfycbzkI4JHXgV0ZAEdj1aMPXtDvEkYgnxmuV1Z-IuIBH1o3Dtj79Ao4gx3MOVY99Vxh0F9/exec',
 
- KAP:'https://script.google.com/macros/s/AKfycbzI2a7_8hl9wFtcUGt-hRtysbVuSFb6eQMt5sa2ByOly0evJPWNcVqSYaNYwf5skVNM/exec'
+ KAP:'https://script.google.com/macros/s/AKfycbxydwQLRyksXH0FxH4-2MHiCkVLSaGSPPwYk9VW7w-UlOeyDz7Op_qVkJQWFR55FWFP/exec'
 };
 
 let currentMenu='EDC';
@@ -277,6 +286,12 @@ const configs={
   'Upload file Excel Uker Report Daily Average Simpanan Harian untuk memperbarui sheet Avg_Rincian Unit.',
   'Format yang didukung: Excel XLSX',
   '.xlsx'
+ ],
+ AVG_KONSOLIDASI:[
+  'GENERATOR AVG KONSOLIDASI',
+  'Upload file Excel Uker Report Daily Average Simpanan Harian untuk memperbarui sheet Avg_Konsolidasi.',
+  'Format yang didukung: Excel XLSX',
+  '.xlsx'
  ]
 };
 
@@ -285,7 +300,7 @@ function apiFor(menu){
   return API_URLS.MASTER;
  }
 
- if(['KAP','L11333','GI405','AVG_RINCIAN_UNIT'].includes(menu)){
+ if(['KAP','L11333','GI405','AVG_RINCIAN_UNIT','AVG_KONSOLIDASI'].includes(menu)){
   return API_URLS.KAP;
  }
 
@@ -348,7 +363,8 @@ function handleFile(input){
       'KAP',
       'L11333',
       'GI405',
-      'AVG_RINCIAN_UNIT'
+      'AVG_RINCIAN_UNIT',
+      'AVG_KONSOLIDASI'
      ].includes(currentMenu)
       ? ['xlsx','xls']
       : ['csv','xls','xlsx'];
