@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -41,65 +42,159 @@ h1{font:800 19px 'Plus Jakarta Sans',sans-serif;letter-spacing:-.45px;margin:0;c
 .file-name{font-size:11px;color:var(--blue);font-weight:700;margin-top:11px;overflow-wrap:anywhere}
 #fileInput{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .btn{width:100%;margin-top:13px;border:0;border-radius:10px;background:var(--blue);color:white;padding:13px 16px;font-size:11px;font-weight:800;letter-spacing:.45px;cursor:pointer;transition:.18s}
-.btn:hover{background:var(--blue-dark)}.btn:disabled{opacity:.55;cursor:wait}
+.btn:hover{background:var(--blue-dark)}
+.btn:disabled{opacity:.55;cursor:wait}
 .progress-box{display:none;margin-top:18px}
 .progress-meta{display:flex;justify-content:space-between;gap:12px;margin-bottom:8px;color:#68798a;font-size:10px;font-weight:700}
 .progress-track{height:7px;border-radius:10px;background:#edf1f5;overflow:hidden}
 .progress-bar{width:0;height:100%;border-radius:10px;background:linear-gradient(90deg,#176da7,#55a4d3);transition:width .25s}
 .status{display:none;margin-top:15px;padding:13px 14px;border-radius:10px;font-size:11px;line-height:1.7;overflow-wrap:anywhere}
-.status.success{display:block;background:#eff9f3;border:1px solid #d2ecdc;color:#176b43}.status.error{display:block;background:#fff3f3;border:1px solid #f3d8d9;color:#a4323a}.status.processing{display:block;background:#f1f7fc;border:1px solid #d9e9f5;color:#245f89}
+.status.success{display:block;background:#eff9f3;border:1px solid #d2ecdc;color:#176b43}
+.status.error{display:block;background:#fff3f3;border:1px solid #f3d8d9;color:#a4323a}
+.status.processing{display:block;background:#f1f7fc;border:1px solid #d9e9f5;color:#245f89}
 .result-link{display:inline-flex;margin-top:7px;color:var(--blue);font-weight:800;text-decoration:none}
 .footer{text-align:center;color:#9aa6b1;font-size:9px;margin-top:18px}
-@media(max-width:650px){body{padding:18px 10px}.top{padding:24px 18px 19px}.content{padding:20px 16px 22px}.menu{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.menu button{min-height:82px}.panel{padding:16px}.subtitle{font-size:11px}}
-@media(max-width:390px){.menu{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){
+ body{padding:18px 10px}
+ .top{padding:24px 18px 19px}
+ .content{padding:20px 16px 22px}
+ .menu{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .menu button{min-height:82px}
+ .panel{padding:16px}
+ .subtitle{font-size:11px}
+}
+@media(max-width:390px){
+ .menu{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 </style>
 </head>
 <body>
 <main class="shell">
   <header class="top">
-    <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5V5.8A1.8 1.8 0 0 1 5.8 4H20v16H5.8A1.8 1.8 0 0 1 4 18.2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
+    <div class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24">
+        <path d="M4 19.5V5.8A1.8 1.8 0 0 1 5.8 4H20v16H5.8A1.8 1.8 0 0 1 4 18.2"/>
+        <path d="M8 8h8M8 12h8M8 16h5"/>
+      </svg>
+    </div>
     <h1>MASTER DATA GENERATOR</h1>
     <p class="subtitle">Sistem pembaruan master data BO Kapas Krampung. Pilih master data, unggah file, lalu jalankan pembaruan.</p>
   </header>
+
   <section class="content">
     <p class="section-label">Pilih master data</p>
+
     <nav class="menu" aria-label="Pilihan master data">
-      <button id="menuEDC" class="active" onclick="selectMenu('EDC')"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span class="menu-name">EDC MERCHANT</span></button>
-      <button id="menuQRIS" onclick="selectMenu('QRIS')"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z"/><path d="M14 14h2v2h-2zM18 14h2v6h-6v-2"/></svg><span class="menu-name">QRIS</span></button>
-      <button id="menuTABUNGAN" onclick="selectMenu('TABUNGAN')"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8M8 12h8M8 16h8"/></svg><span class="menu-name">TABUNGAN</span></button>
-      <button id="menuGIRO" onclick="selectMenu('GIRO')"><svg viewBox="0 0 24 24"><path d="M5 4v16M9 4v16M15 4v16M19 4v16"/></svg><span class="menu-name">GIRO</span></button>
-      <button id="menuDEPOSITO" onclick="selectMenu('DEPOSITO')"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8v8H8z"/></svg><span class="menu-name">DEPOSITO</span></button>
-      <button id="menuPINJAMAN_SMALL" onclick="selectMenu('PINJAMAN_SMALL')"><svg viewBox="0 0 24 24"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5z"/><path d="M8 10h8M8 14h5"/></svg><span class="menu-name">PINJAMAN SMALL</span></button>
-      <button id="menuPINJAMAN_MIKRO" onclick="selectMenu('PINJAMAN_MIKRO')"><svg viewBox="0 0 24 24"><path d="M4 19V5m0 14h16"/><path d="m7 15 4-4 3 2 5-6"/><path d="M16 7h3v3"/></svg><span class="menu-name">PINJAMAN MIKRO</span></button>
-      <button id="menuKAP" onclick="selectMenu('KAP')"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h8M8 17h4"/></svg><span class="menu-name">KAP</span></button>
-      <button id="menuL11333" onclick="selectMenu('L11333')"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h8M8 17h4"/></svg><span class="menu-name">L11333</span></button>
-      <button id="menuGI405" onclick="selectMenu('GI405')"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h8M8 17h4"/></svg><span class="menu-name">GI405</span></button>
+      <button id="menuEDC" class="active" onclick="selectMenu('EDC')">
+        <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+        <span class="menu-name">EDC MERCHANT</span>
+      </button>
+
+      <button id="menuQRIS" onclick="selectMenu('QRIS')">
+        <svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z"/><path d="M14 14h2v2h-2zM18 14h2v6h-6v-2"/></svg>
+        <span class="menu-name">QRIS</span>
+      </button>
+
+      <button id="menuTABUNGAN" onclick="selectMenu('TABUNGAN')">
+        <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8M8 12h8M8 16h8"/></svg>
+        <span class="menu-name">TABUNGAN</span>
+      </button>
+
+      <button id="menuGIRO" onclick="selectMenu('GIRO')">
+        <svg viewBox="0 0 24 24"><path d="M5 4v16M9 4v16M15 4v16M19 4v16"/></svg>
+        <span class="menu-name">GIRO</span>
+      </button>
+
+      <button id="menuDEPOSITO" onclick="selectMenu('DEPOSITO')">
+        <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8v8H8z"/></svg>
+        <span class="menu-name">DEPOSITO</span>
+      </button>
+
+      <button id="menuPINJAMAN_SMALL" onclick="selectMenu('PINJAMAN_SMALL')">
+        <svg viewBox="0 0 24 24"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5z"/><path d="M8 10h8M8 14h5"/></svg>
+        <span class="menu-name">PINJAMAN SMALL</span>
+      </button>
+
+      <button id="menuPINJAMAN_MIKRO" onclick="selectMenu('PINJAMAN_MIKRO')">
+        <svg viewBox="0 0 24 24"><path d="M4 19V5m0 14h16"/><path d="m7 15 4-4 3 2 5-6"/><path d="M16 7h3v3"/></svg>
+        <span class="menu-name">PINJAMAN MIKRO</span>
+      </button>
+
+      <button id="menuKAP" onclick="selectMenu('KAP')">
+        <svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h8M8 17h4"/></svg>
+        <span class="menu-name">KAP</span>
+      </button>
+
+      <button id="menuL11333" onclick="selectMenu('L11333')">
+        <svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h8M8 17h4"/></svg>
+        <span class="menu-name">L11333</span>
+      </button>
+
+      <button id="menuGI405" onclick="selectMenu('GI405')">
+        <svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h8M8 17h4"/></svg>
+        <span class="menu-name">GI405</span>
+      </button>
+
+      <button id="menuAVG_RINCIAN_UNIT" onclick="selectMenu('AVG_RINCIAN_UNIT')">
+        <svg viewBox="0 0 24 24">
+          <path d="M4 5h16v14H4z"/>
+          <path d="M8 9h8M8 13h8M8 17h3"/>
+          <path d="M16 16.5 18 18.5 21 14.5"/>
+        </svg>
+        <span class="menu-name">AVG RINCIAN UNIT</span>
+      </button>
     </nav>
+
     <section class="panel">
       <div class="panel-head">
-        <div class="panel-symbol"><svg viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5"/><path d="M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/></svg></div>
-        <div><div class="panel-title" id="panelTitle">GENERATOR EDC MERCHANT</div><p class="panel-desc" id="panelDesc">Upload file master EDC Merchant untuk memperbarui database.</p></div>
+        <div class="panel-symbol">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 16V4m-5 5 5-5 5 5"/>
+            <path d="M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/>
+          </svg>
+        </div>
+        <div>
+          <div class="panel-title" id="panelTitle">GENERATOR EDC MERCHANT</div>
+          <p class="panel-desc" id="panelDesc">Upload file master EDC Merchant untuk memperbarui database.</p>
+        </div>
       </div>
+
       <label class="upload-area" id="dropArea" for="fileInput">
-        <div class="upload-icon"><svg viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5"/><path d="M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/></svg></div>
+        <div class="upload-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 16V4m-5 5 5-5 5 5"/>
+            <path d="M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/>
+          </svg>
+        </div>
         <div class="upload-title">Pilih file atau tarik ke area ini</div>
         <div class="upload-info" id="uploadInfo">Format yang didukung: CSV, XLS, XLSX</div>
         <div class="file-name" id="fileName">Belum ada file dipilih</div>
       </label>
+
       <input type="file" id="fileInput" accept=".csv,.xls,.xlsx">
       <button class="btn" id="uploadBtn" onclick="startUpload()">UPDATE DATA</button>
-      <div class="progress-box" id="progressBox"><div class="progress-meta"><span id="progressText">Menyiapkan proses...</span><span id="progressPercent">0%</span></div><div class="progress-track"><div class="progress-bar" id="progressBar"></div></div></div>
+
+      <div class="progress-box" id="progressBox">
+        <div class="progress-meta">
+          <span id="progressText">Menyiapkan proses...</span>
+          <span id="progressPercent">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+      </div>
+
       <div class="status" id="statusBox" role="status" aria-live="polite"></div>
     </section>
+
     <div class="footer">© 2026 BO KAPAS KRAMPUNG · MASTER DATA GENERATOR</div>
   </section>
 </main>
+
 <script>
 const API_URLS={
- 
- EDC:'https://script.google.com/macros/s/AKfycbw5TN_FjIFvEoVQiIRC95iwhCeUP-7MaEiUbxSukLwmZ5GMBP2vLd8IJNFrcAnjG-fp/exec',
-
  EDC:'https://script.google.com/macros/s/AKfycbzUwHWXrlsjQSnQulHnAPFTWYChxk-WskDH3R7e6WMPlNier3WwSeQgoO6PWfOMFT2p/exec',
+
  QRIS:'https://script.google.com/macros/s/AKfycbwgL_wpV9vPBCp5OytrQyqU1g0ttVyyawGfel5HKDXtnhT4EVzOJFA2VgGn6WaRwJX-3Q/exec',
 
  MASTER:'https://script.google.com/macros/s/AKfycbwSqGjnTEyZwuItohdBCvvjJQyjONcQeBAFSusxtZA8N9eNMiC0aoMF-XSMONoQNMpq/exec',
@@ -107,130 +202,547 @@ const API_URLS={
  PINJAMAN_SMALL:'https://script.google.com/macros/s/AKfycbyYtmR51lcXCjwB0EL7I7c9iojMz9ZKj8yQpjBF0FH3q2sOd038InLRCSioi6j3LFpwow/exec',
 
  PINJAMAN_MIKRO:'https://script.google.com/macros/s/AKfycbzkI4JHXgV0ZAEdj1aMPXtDvEkYgnxmuV1Z-IuIBH1o3Dtj79Ao4gx3MOVY99Vxh0F9/exec',
- KAP:'https://script.google.com/macros/s/AKfycbzXwgk2P0kQo0GjDjahhSTJKgvU-fn33VdMR_xCXq7pcoR2Qf5_xqW7svHqq4qiRTmb/exec'
+
+ KAP:'https://script.google.com/macros/s/AKfycbzCu64Ct7hbtL-BVAdMf4xMiigysX9BDvAGmdojP4tyOXABvlJYCeqTTlB_5NhpQEBp/exec'
 };
-let currentMenu='EDC',selectedFile=null,currentRequest=null,pollStartedAt=0;
+
+let currentMenu='EDC';
+let selectedFile=null;
+let currentRequest=null;
+let pollStartedAt=0;
+
 const configs={
- EDC:['GENERATOR EDC MERCHANT','Upload file master EDC Merchant untuk memperbarui database.','Format yang didukung: CSV, XLS, XLSX','.csv,.xls,.xlsx'],
- QRIS:['GENERATOR QRIS','Upload file CSV master QRIS untuk memperbarui database.','Format yang didukung: CSV','.csv'],
- TABUNGAN:['GENERATOR TABUNGAN (DI319)','Upload file Excel DI319 untuk memperbarui master Tabungan.','Format yang didukung: Excel XLSX','.xlsx'],
- GIRO:['GENERATOR GIRO (DI321)','Upload file Excel DI321 untuk memperbarui master Giro.','Format yang didukung: Excel XLSX','.xlsx'],
- DEPOSITO:['GENERATOR DEPOSITO (CI324)','Upload file Excel CI324 untuk memperbarui master Deposito.','Format yang didukung: Excel XLSX','.xlsx'],
- PINJAMAN_SMALL:['GENERATOR PINJAMAN SMALL','Upload file Excel PINJAMAN SMALL untuk memperbarui Master Data Small.','Format yang didukung: Excel XLSX','.xlsx'],
- PINJAMAN_MIKRO:['GENERATOR PINJAMAN MIKRO','Upload file Excel PINJAMAN MIKRO untuk memperbarui Master Data Mikro.','Format yang didukung: Excel XLSX','.xlsx'],
- KAP:['GENERATOR KAP','Upload file Excel KAP untuk memperbarui sheet KAP.','Format yang didukung: Excel XLSX','.xlsx'],
- L11333:['GENERATOR L11333','Upload file Excel L11333 untuk memperbarui sheet L11333.','Format yang didukung: Excel XLSX','.xlsx'],
- GI405:['GENERATOR GI405','Upload file Excel GI405 Singlerow untuk memperbarui sheet GI405.','Format yang didukung: Excel XLSX','.xlsx']
+ EDC:[
+  'GENERATOR EDC MERCHANT',
+  'Upload file master EDC Merchant untuk memperbarui database.',
+  'Format yang didukung: CSV, XLS, XLSX',
+  '.csv,.xls,.xlsx'
+ ],
+ QRIS:[
+  'GENERATOR QRIS',
+  'Upload file CSV master QRIS untuk memperbarui database.',
+  'Format yang didukung: CSV',
+  '.csv'
+ ],
+ TABUNGAN:[
+  'GENERATOR TABUNGAN (DI319)',
+  'Upload file Excel DI319 untuk memperbarui master Tabungan.',
+  'Format yang didukung: Excel XLSX',
+  '.xlsx'
+ ],
+ GIRO:[
+  'GENERATOR GIRO (DI321)',
+  'Upload file Excel DI321 untuk memperbarui master Giro.',
+  'Format yang didukung: Excel XLSX',
+  '.xlsx'
+ ],
+ DEPOSITO:[
+  'GENERATOR DEPOSITO (CI324)',
+  'Upload file Excel CI324 untuk memperbarui master Deposito.',
+  'Format yang didukung: Excel XLSX',
+  '.xlsx'
+ ],
+ PINJAMAN_SMALL:[
+  'GENERATOR PINJAMAN SMALL',
+  'Upload file Excel PINJAMAN SMALL untuk memperbarui Master Data Small.',
+  'Format yang didukung: Excel XLSX',
+  '.xlsx'
+ ],
+ PINJAMAN_MIKRO:[
+  'GENERATOR PINJAMAN MIKRO',
+  'Upload file Excel PINJAMAN MIKRO untuk memperbarui Master Data Mikro.',
+  'Format yang didukung: Excel XLSX',
+  '.xlsx'
+ ],
+ KAP:[
+  'GENERATOR KAP',
+  'Upload file Excel KAP untuk memperbarui sheet KAP.',
+  'Format yang didukung: Excel XLSX',
+  '.xlsx'
+ ],
+ L11333:[
+  'GENERATOR L11333',
+  'Upload file Excel L11333 untuk memperbarui sheet L11333.',
+  'Format yang didukung: Excel XLSX',
+  '.xlsx'
+ ],
+ GI405:[
+  'GENERATOR GI405',
+  'Upload file Excel GI405 Singlerow untuk memperbarui sheet GI405.',
+  'Format yang didukung: Excel XLSX',
+  '.xlsx'
+ ],
+ AVG_RINCIAN_UNIT:[
+  'GENERATOR AVG RINCIAN UNIT',
+  'Upload file Excel Uker Report Daily Average Simpanan Harian untuk memperbarui sheet Avg_Rincian Unit.',
+  'Format yang didukung: Excel XLSX',
+  '.xlsx'
+ ]
 };
+
 function apiFor(menu){
- if(['TABUNGAN','GIRO','DEPOSITO'].includes(menu)) return API_URLS.MASTER;
- if(['KAP','L11333','GI405'].includes(menu)) return API_URLS.KAP;
+ if(['TABUNGAN','GIRO','DEPOSITO'].includes(menu)){
+  return API_URLS.MASTER;
+ }
+
+ if(['KAP','L11333','GI405','AVG_RINCIAN_UNIT'].includes(menu)){
+  return API_URLS.KAP;
+ }
+
  return API_URLS[menu];
 }
+
 function isDirectPinjaman(menu){
  return menu==='PINJAMAN_SMALL'||menu==='PINJAMAN_MIKRO';
 }
-function selectMenu(menu){if(currentRequest){alert('Proses upload sedang berjalan. Tunggu sampai selesai.');return}currentMenu=menu;Object.keys(configs).forEach(k=>document.getElementById('menu'+k).classList.toggle('active',k===menu));const c=configs[menu];document.getElementById('panelTitle').textContent=c[0];document.getElementById('panelDesc').textContent=c[1];document.getElementById('uploadInfo').textContent=c[2];document.getElementById('fileInput').accept=c[3];resetForm()}
-const fileInput=document.getElementById('fileInput');fileInput.addEventListener('change',()=>handleFile(fileInput));
-function handleFile(input){const f=input.files&&input.files[0];if(!f)return;const ext=f.name.split('.').pop().toLowerCase();const allowed=currentMenu==='QRIS'?['csv']:['TABUNGAN','GIRO','DEPOSITO','PINJAMAN_SMALL','PINJAMAN_MIKRO','KAP','L11333','GI405'].includes(currentMenu)?['xlsx','xls']:['csv','xls','xlsx'];if(!allowed.includes(ext)){alert('Format file tidak sesuai dengan master yang dipilih.');input.value='';selectedFile=null;document.getElementById('fileName').textContent='Belum ada file dipilih';return}selectedFile=f;document.getElementById('fileName').textContent=f.name+' · '+formatSize(f.size);document.getElementById('statusBox').style.display='none'}
-function formatSize(n){return n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(2)+' MB'}
-function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(',')[1]);reader.onerror=()=>reject(new Error('Gagal membaca file dari perangkat.'));reader.onabort=()=>reject(new Error('Pembacaan file dibatalkan.'));reader.readAsDataURL(file)})}
+
+function selectMenu(menu){
+ if(currentRequest){
+  alert('Proses upload sedang berjalan. Tunggu sampai selesai.');
+  return;
+ }
+
+ if(!configs[menu]){
+  alert('Konfigurasi master data tidak ditemukan.');
+  return;
+ }
+
+ currentMenu=menu;
+
+ Object.keys(configs).forEach(k=>{
+  const el=document.getElementById('menu'+k);
+  if(el)el.classList.toggle('active',k===menu);
+ });
+
+ const c=configs[menu];
+
+ document.getElementById('panelTitle').textContent=c[0];
+ document.getElementById('panelDesc').textContent=c[1];
+ document.getElementById('uploadInfo').textContent=c[2];
+ document.getElementById('fileInput').accept=c[3];
+
+ resetForm();
+}
+
+const fileInput=document.getElementById('fileInput');
+
+fileInput.addEventListener('change',()=>{
+ handleFile(fileInput);
+});
+
+function handleFile(input){
+ const f=input.files&&input.files[0];
+ if(!f)return;
+
+ const ext=f.name.split('.').pop().toLowerCase();
+
+ const allowed=
+  currentMenu==='QRIS'
+   ? ['csv']
+   : [
+      'TABUNGAN',
+      'GIRO',
+      'DEPOSITO',
+      'PINJAMAN_SMALL',
+      'PINJAMAN_MIKRO',
+      'KAP',
+      'L11333',
+      'GI405',
+      'AVG_RINCIAN_UNIT'
+     ].includes(currentMenu)
+      ? ['xlsx','xls']
+      : ['csv','xls','xlsx'];
+
+ if(!allowed.includes(ext)){
+  alert('Format file tidak sesuai dengan master yang dipilih.');
+  input.value='';
+  selectedFile=null;
+  document.getElementById('fileName').textContent='Belum ada file dipilih';
+  return;
+ }
+
+ selectedFile=f;
+
+ document.getElementById('fileName').textContent=
+  f.name+' · '+formatSize(f.size);
+
+ document.getElementById('statusBox').style.display='none';
+}
+
+function formatSize(n){
+ return n<1024
+  ? n+' B'
+  : n<1048576
+   ? (n/1024).toFixed(1)+' KB'
+   : (n/1048576).toFixed(2)+' MB';
+}
+
+function fileToBase64(file){
+ return new Promise((resolve,reject)=>{
+  const reader=new FileReader();
+
+  reader.onload=()=>{
+   resolve(String(reader.result).split(',')[1]);
+  };
+
+  reader.onerror=()=>{
+   reject(new Error('Gagal membaca file dari perangkat.'));
+  };
+
+  reader.onabort=()=>{
+   reject(new Error('Pembacaan file dibatalkan.'));
+  };
+
+  reader.readAsDataURL(file);
+ });
+}
+
 async function startUpload(){
- if(!selectedFile){alert('Silakan pilih file terlebih dahulu.');return}
+ if(!selectedFile){
+  alert('Silakan pilih file terlebih dahulu.');
+  return;
+ }
+
  if(currentRequest)return;
+
  const apiUrl=apiFor(currentMenu);
- if(!apiUrl){showStatus('error','<b>URL BACKEND BELUM DIATUR</b><br>Periksa konfigurasi API pada index.html.');return}
+
+ if(!apiUrl){
+  showStatus(
+   'error',
+   '<b>URL BACKEND BELUM DIATUR</b><br>Periksa konfigurasi API pada index.html.'
+  );
+  return;
+ }
+
  const requestId=currentMenu+'_'+Date.now();
  const directPinjaman=isDirectPinjaman(currentMenu);
+
  currentRequest=requestId;
  pollStartedAt=Date.now();
+
  const btn=document.getElementById('uploadBtn');
+
  btn.disabled=true;
  btn.textContent='MEMPROSES...';
+
  showProgress(3,'Membaca file...');
  showStatus('processing','File sedang dibaca dan disiapkan.');
+
  try{
   const base64=await fileToBase64(selectedFile);
+
   if(currentRequest!==requestId)return;
+
   showProgress(18,'File siap. Mengirim ke server...');
+
   const payload={
    requestId,
    fileName:selectedFile.name,
    mimeType:selectedFile.type||'application/octet-stream'
   };
-  // Backend PINJAMAN SMALL/MIKRO memakai properti base64.
-  // Modul lama tetap memakai fileData.
-  if(directPinjaman) payload.base64=base64;
-  else {
+
+  if(directPinjaman){
+   payload.base64=base64;
+  }else{
    payload.fileData=base64;
    payload.masterType=currentMenu;
   }
+
   submitUpload(apiUrl,payload);
+
   showProgress(20,'File terkirim. Menunggu server memproses...');
+
   pollStatus(requestId,apiUrl,0);
+
  }catch(err){
   finishError(err.message);
  }
 }
-function submitUpload(apiUrl,payload){const frameName='uploadFrame_'+payload.requestId;const iframe=document.createElement('iframe');iframe.name=frameName;iframe.style.display='none';document.body.appendChild(iframe);const form=document.createElement('form');form.method='POST';form.action=apiUrl;form.target=frameName;form.style.display='none';const input=document.createElement('input');input.type='hidden';input.name='payload';input.value=JSON.stringify(payload);form.appendChild(input);document.body.appendChild(form);form.submit();setTimeout(()=>form.remove(),15000);setTimeout(()=>iframe.remove(),660000)}
+
+function submitUpload(apiUrl,payload){
+ const frameName='uploadFrame_'+payload.requestId;
+
+ const iframe=document.createElement('iframe');
+ iframe.name=frameName;
+ iframe.style.display='none';
+
+ document.body.appendChild(iframe);
+
+ const form=document.createElement('form');
+ form.method='POST';
+ form.action=apiUrl;
+ form.target=frameName;
+ form.style.display='none';
+
+ const input=document.createElement('input');
+ input.type='hidden';
+ input.name='payload';
+ input.value=JSON.stringify(payload);
+
+ form.appendChild(input);
+ document.body.appendChild(form);
+
+ form.submit();
+
+ setTimeout(()=>form.remove(),15000);
+ setTimeout(()=>iframe.remove(),660000);
+}
+
 function pollStatus(requestId,apiUrl,attempt){
  if(currentRequest!==requestId)return;
+
  if(Date.now()-pollStartedAt>600000){
-  finishError('Server belum memberikan hasil setelah 10 menit. Periksa spreadsheet terlebih dahulu sebelum mengulang upload.');
+  finishError(
+   'Server belum memberikan hasil setelah 10 menit. Periksa spreadsheet terlebih dahulu sebelum mengulang upload.'
+  );
   return;
  }
+
  const directPinjaman=isDirectPinjaman(currentMenu);
- const callback='generatorCallback_'+requestId.replace(/[^a-zA-Z0-9_]/g,'');
+
+ const callback='generatorCallback_'+
+  requestId.replace(/[^a-zA-Z0-9_]/g,'');
+
  const old=document.getElementById('statusScript');
  if(old)old.remove();
+
  let settled=false;
+
  window[callback]=response=>{
   if(settled||currentRequest!==requestId)return;
+
   settled=true;
-  if(!response){retryStatus(requestId,apiUrl,attempt);return}
+
+  if(!response){
+   retryStatus(requestId,apiUrl,attempt);
+   return;
+  }
+
   const status=String(response.status||'').toLowerCase();
+
   if(directPinjaman){
-   if(status==='completed'||response.pending===false&&response.success===true){
+   if(
+    status==='completed'||
+    (response.pending===false&&response.success===true)
+   ){
     finishSuccess(response);
     return;
    }
-   if(status==='failed'||status==='error'||response.success===false&&response.pending===false){
+
+   if(
+    status==='failed'||
+    status==='error'||
+    (response.success===false&&response.pending===false)
+   ){
     finishError(response.message||'Proses gagal di server.');
     return;
    }
+
   }else{
-   if(status==='success'&&(response.done===true||currentMenu==='QRIS')){
+   if(
+    status==='success'&&
+    (response.done===true||currentMenu==='QRIS')
+   ){
     finishSuccess(response.result||response);
     return;
    }
-   if(status==='error'&&(response.done===true||currentMenu==='QRIS')){
+
+   if(
+    status==='error'&&
+    (response.done===true||currentMenu==='QRIS')
+   ){
     finishError(response.message||'Proses gagal di server.');
     return;
    }
   }
+
   const pct=Math.min(88,22+Math.floor(attempt*.35));
-  showProgress(pct,response.message||'Server sedang memproses data...');
-  setTimeout(()=>pollStatus(requestId,apiUrl,attempt+1),2200);
+
+  showProgress(
+   pct,
+   response.message||'Server sedang memproses data...'
+  );
+
+  setTimeout(
+   ()=>pollStatus(requestId,apiUrl,attempt+1),
+   2200
+  );
  };
+
  const script=document.createElement('script');
  script.id='statusScript';
+
  script.src=directPinjaman
-  ? apiUrl+'?requestId='+encodeURIComponent(requestId)+'&callback='+callback+'&_='+Date.now()
-  : apiUrl+'?action=status&requestId='+encodeURIComponent(requestId)+'&callback='+callback+'&_='+Date.now();
- script.onerror=()=>{if(!settled)retryStatus(requestId,apiUrl,attempt)};
+  ? apiUrl+
+    '?requestId='+encodeURIComponent(requestId)+
+    '&callback='+callback+
+    '&_='+Date.now()
+  : apiUrl+
+    '?action=status'+
+    '&requestId='+encodeURIComponent(requestId)+
+    '&callback='+callback+
+    '&_='+Date.now();
+
+ script.onerror=()=>{
+  if(!settled)retryStatus(requestId,apiUrl,attempt);
+ };
+
  document.body.appendChild(script);
 }
-function retryStatus(id,url,n){if(currentRequest!==id)return;setTimeout(()=>pollStatus(id,url,n+1),2500)}
-function finishSuccess(r){currentRequest=null;showProgress(100,'Pembaruan selesai');let m='<b>PROSES BERHASIL</b><br>Data master berhasil diperbarui.<br>';if(r.imported!==undefined)m+='Jumlah data masuk: <b>'+Number(r.imported).toLocaleString('id-ID')+'</b><br>';
-if(r.total_data!==undefined)m+='Jumlah data masuk: <b>'+Number(r.total_data).toLocaleString('id-ID')+'</b><br>';if(r.totalData!==undefined)m+='Jumlah data: <b>'+Number(r.totalData).toLocaleString('id-ID')+'</b><br>';if(r.backupRows!==undefined)m+='Data backup DTD: <b>'+Number(r.backupRows).toLocaleString('id-ID')+'</b><br>';if(r.sheetName)m+='Sheet tujuan: <b>'+escapeHtml(r.sheetName)+'</b><br>';
-if(r.destination)m+='Sheet tujuan: <b>'+escapeHtml(r.destination)+'</b><br>';if(r.backupSheetName)m+='Sheet backup: <b>'+escapeHtml(r.backupSheetName)+'</b><br>';if(r.spreadsheetUrl)m+='<a class="result-link" href="'+escapeHtml(r.spreadsheetUrl)+'" target="_blank" rel="noopener">BUKA SPREADSHEET ↗</a>';showStatus('success',m);resetButton()}
-function finishError(msg){currentRequest=null;showProgress(0,'Proses gagal');showStatus('error','<b>PROSES GAGAL</b><br>'+escapeHtml(msg));resetButton()}
-function showProgress(p,msg){document.getElementById('progressBox').style.display='block';document.getElementById('progressBar').style.width=p+'%';document.getElementById('progressPercent').textContent=p+'%';document.getElementById('progressText').textContent=msg}
-function showStatus(type,msg){const b=document.getElementById('statusBox');b.className='status '+type;b.innerHTML=msg;b.style.display='block'}
-function resetButton(){const b=document.getElementById('uploadBtn');b.disabled=false;b.textContent='UPDATE DATA'}
-function resetForm(){selectedFile=null;fileInput.value='';document.getElementById('fileName').textContent='Belum ada file dipilih';document.getElementById('progressBox').style.display='none';document.getElementById('statusBox').style.display='none';document.getElementById('progressBar').style.width='0%';resetButton()}
-function escapeHtml(v){return String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;')}
-const drop=document.getElementById('dropArea');['dragenter','dragover'].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.classList.add('drag')}));['dragleave','drop'].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.classList.remove('drag')}));drop.addEventListener('drop',ev=>{if(currentRequest)return;const f=ev.dataTransfer.files&&ev.dataTransfer.files[0];if(!f)return;const dt=new DataTransfer();dt.items.add(f);fileInput.files=dt.files;handleFile(fileInput)});
+
+function retryStatus(id,url,n){
+ if(currentRequest!==id)return;
+
+ setTimeout(
+  ()=>pollStatus(id,url,n+1),
+  2500
+ );
+}
+
+function finishSuccess(r){
+ currentRequest=null;
+
+ showProgress(100,'Pembaruan selesai');
+
+ let m='<b>PROSES BERHASIL</b><br>Data master berhasil diperbarui.<br>';
+
+ if(r.imported!==undefined){
+  m+='Jumlah data masuk: <b>'+
+   Number(r.imported).toLocaleString('id-ID')+
+   '</b><br>';
+ }
+
+ if(r.total_data!==undefined){
+  m+='Jumlah data masuk: <b>'+
+   Number(r.total_data).toLocaleString('id-ID')+
+   '</b><br>';
+ }
+
+ if(r.totalData!==undefined){
+  m+='Jumlah data: <b>'+
+   Number(r.totalData).toLocaleString('id-ID')+
+   '</b><br>';
+ }
+
+ if(r.backupRows!==undefined){
+  m+='Data backup DTD: <b>'+
+   Number(r.backupRows).toLocaleString('id-ID')+
+   '</b><br>';
+ }
+
+ if(r.sheetName){
+  m+='Sheet tujuan: <b>'+
+   escapeHtml(r.sheetName)+
+   '</b><br>';
+ }
+
+ if(r.destination){
+  m+='Sheet tujuan: <b>'+
+   escapeHtml(r.destination)+
+   '</b><br>';
+ }
+
+ if(r.backupSheetName){
+  m+='Sheet backup: <b>'+
+   escapeHtml(r.backupSheetName)+
+   '</b><br>';
+ }
+
+ if(r.spreadsheetUrl){
+  m+='<a class="result-link" href="'+
+   escapeHtml(r.spreadsheetUrl)+
+   '" target="_blank" rel="noopener">BUKA SPREADSHEET ↗</a>';
+ }
+
+ showStatus('success',m);
+ resetButton();
+}
+
+function finishError(msg){
+ currentRequest=null;
+
+ showProgress(0,'Proses gagal');
+
+ showStatus(
+  'error',
+  '<b>PROSES GAGAL</b><br>'+escapeHtml(msg)
+ );
+
+ resetButton();
+}
+
+function showProgress(p,msg){
+ document.getElementById('progressBox').style.display='block';
+ document.getElementById('progressBar').style.width=p+'%';
+ document.getElementById('progressPercent').textContent=p+'%';
+ document.getElementById('progressText').textContent=msg;
+}
+
+function showStatus(type,msg){
+ const b=document.getElementById('statusBox');
+
+ b.className='status '+type;
+ b.innerHTML=msg;
+ b.style.display='block';
+}
+
+function resetButton(){
+ const b=document.getElementById('uploadBtn');
+
+ b.disabled=false;
+ b.textContent='UPDATE DATA';
+}
+
+function resetForm(){
+ selectedFile=null;
+ fileInput.value='';
+
+ document.getElementById('fileName').textContent='Belum ada file dipilih';
+ document.getElementById('progressBox').style.display='none';
+ document.getElementById('statusBox').style.display='none';
+ document.getElementById('progressBar').style.width='0%';
+
+ resetButton();
+}
+
+function escapeHtml(v){
+ return String(v)
+  .replace(/&/g,'&amp;')
+  .replace(/</g,'&lt;')
+  .replace(/>/g,'&gt;')
+  .replace(/"/g,'&quot;')
+  .replace(/'/g,'&#039;');
+}
+
+const drop=document.getElementById('dropArea');
+
+['dragenter','dragover'].forEach(e=>{
+ drop.addEventListener(e,ev=>{
+  ev.preventDefault();
+  drop.classList.add('drag');
+ });
+});
+
+['dragleave','drop'].forEach(e=>{
+ drop.addEventListener(e,ev=>{
+  ev.preventDefault();
+  drop.classList.remove('drag');
+ });
+});
+
+drop.addEventListener('drop',ev=>{
+ if(currentRequest)return;
+
+ const f=ev.dataTransfer.files&&ev.dataTransfer.files[0];
+ if(!f)return;
+
+ const dt=new DataTransfer();
+ dt.items.add(f);
+
+ fileInput.files=dt.files;
+ handleFile(fileInput);
+});
 </script>
 </body>
 </html>
