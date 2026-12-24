@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
 <style>
 :root{--blue:#176da7;--blue-dark:#105783;--ink:#203246;--muted:#788797;--line:#e5ebf1;--soft:#f6f9fc;--green:#16804b;--red:#bd3d45}
 *{box-sizing:border-box}
@@ -26,7 +27,7 @@ h1{font:800 19px 'Plus Jakarta Sans',sans-serif;letter-spacing:-.45px;margin:0;c
 .menu button:hover{border-color:#a9c9df;background:#f9fcff;transform:translateY(-1px)}
 .menu button.active{border-color:var(--blue);background:#f1f8fd;color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
 .menu svg{width:23px;height:23px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.menu-name{font-size:10px;font-weight:800;letter-spacing:.3px;text-align:center}.menu-emoji{font-size:23px;line-height:1}.menu-tools{display:flex;justify-content:flex-end;margin:-10px 0 12px}.menu-settings{border:1px solid var(--line);background:#fff;color:#496176;border-radius:8px;padding:8px 11px;font-size:10px;font-weight:800;cursor:pointer}.menu-settings:hover{border-color:var(--blue);color:var(--blue)}.menu-editor{display:none;margin:0 0 18px;padding:15px;border:1px solid #dce7ef;border-radius:12px;background:#f8fbfd}.menu-editor.open{display:block}.menu-editor h3{margin:0 0 5px;font:800 12px 'Plus Jakarta Sans',sans-serif;color:#24445f}.menu-editor p{margin:0 0 12px;font-size:10px;color:var(--muted);line-height:1.5}.menu-edit-row{display:grid;grid-template-columns:1fr 1.5fr 62px auto;gap:7px;align-items:center;padding:7px 0;border-bottom:1px solid #e8eef3}.menu-edit-row:last-child{border-bottom:0}.menu-edit-row input{min-width:0;width:100%;padding:8px;border:1px solid #d8e2eb;border-radius:7px;font:600 11px 'DM Sans',sans-serif}.menu-edit-row .key{font-size:10px;font-weight:800;color:#63788b;overflow-wrap:anywhere}.menu-edit-row .move{display:flex;gap:4px}.menu-edit-row button{border:1px solid #d8e2eb;background:#fff;border-radius:6px;padding:6px 8px;cursor:pointer}.menu-editor-actions{display:flex;gap:8px;margin-top:12px}.menu-editor-actions button{border:0;border-radius:8px;padding:9px 12px;font-size:10px;font-weight:800;cursor:pointer}.menu-save{background:var(--blue);color:white}.menu-reset{background:#eaf0f5;color:#496176}.menu-editor-status{font-size:10px;color:var(--muted);margin-top:9px}.menu-edit-row .visible-toggle{width:17px;height:17px;justify-self:center;accent-color:var(--blue)}@media(max-width:520px){.menu-edit-row{grid-template-columns:1fr 1fr 48px auto}.menu-edit-row .key{grid-column:1/-1}.menu-edit-row input{font-size:10px}}
+.menu-name{font-size:10px;font-weight:800;letter-spacing:.3px;text-align:center}.menu-icon-box{width:36px;height:36px;border-radius:10px;background:#eaf4fb;color:var(--blue);display:grid;place-items:center}.menu-icon-box i{font-size:22px;line-height:1}.menu-tools{display:flex;justify-content:flex-end;margin:-10px 0 12px}.menu-settings{border:1px solid var(--line);background:#fff;color:#496176;border-radius:8px;padding:8px 11px;font-size:10px;font-weight:800;cursor:pointer}.menu-settings:hover{border-color:var(--blue);color:var(--blue)}.menu-editor{display:none;margin:0 0 18px;padding:15px;border:1px solid #dce7ef;border-radius:12px;background:#f8fbfd}.menu-editor.open{display:block}.menu-editor h3{margin:0 0 5px;font:800 12px 'Plus Jakarta Sans',sans-serif;color:#24445f}.menu-editor p{margin:0 0 12px;font-size:10px;color:var(--muted);line-height:1.5}.menu-edit-row{display:grid;grid-template-columns:1fr 1.25fr 1.25fr 28px auto;gap:7px;align-items:center;padding:7px 0;border-bottom:1px solid #e8eef3}.menu-edit-row:last-child{border-bottom:0}.menu-edit-row input{min-width:0;width:100%;padding:8px;border:1px solid #d8e2eb;border-radius:7px;font:600 11px 'DM Sans',sans-serif}.menu-edit-row .key{font-size:10px;font-weight:800;color:#63788b;overflow-wrap:anywhere}.menu-edit-row .move{display:flex;gap:4px}.menu-edit-row .icon-input{font-family:monospace;font-size:10px;flex:1;min-width:0}.icon-edit-wrap{display:flex;align-items:center;gap:5px;min-width:0}.icon-preview{width:28px;height:28px;flex:0 0 28px;border-radius:7px;background:#eaf4fb;color:var(--blue);display:grid;place-items:center}.icon-preview i{font-size:18px}.menu-edit-row button{border:1px solid #d8e2eb;background:#fff;border-radius:6px;padding:6px 8px;cursor:pointer}.menu-editor-actions{display:flex;gap:8px;margin-top:12px}.menu-editor-actions button{border:0;border-radius:8px;padding:9px 12px;font-size:10px;font-weight:800;cursor:pointer}.menu-save{background:var(--blue);color:white}.menu-reset{background:#eaf0f5;color:#496176}.menu-editor-status{font-size:10px;color:var(--muted);margin-top:9px}.menu-edit-row .visible-toggle{width:17px;height:17px;justify-self:center;accent-color:var(--blue)}@media(max-width:520px){.menu-edit-row{grid-template-columns:1fr 1fr 1fr 24px auto}.menu-edit-row .key{grid-column:1/-1}.menu-edit-row input{font-size:10px}}
 .panel{border:1px solid var(--line);border-radius:15px;padding:22px;background:#fff}
 .panel-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:18px}
 .panel-symbol{width:38px;height:38px;flex:0 0 38px;border-radius:11px;background:#edf6fc;color:var(--blue);display:grid;place-items:center}
@@ -93,7 +94,7 @@ h1{font:800 19px 'Plus Jakarta Sans',sans-serif;letter-spacing:-.45px;margin:0;c
     </div>
     <div class="menu-editor" id="menuEditor">
       <h3>PENGATURAN MENU BERSAMA</h3>
-      <p>Ubah nama dan ikon, atur urutan dengan tombol panah, atau sembunyikan menu. Perubahan akan berlaku untuk semua pengguna setelah disimpan.</p>
+      <p>Ubah nama menu dan nama ikon Tabler (contoh: credit-card, qrcode, building-bank), atur urutan, atau sembunyikan menu. Perubahan berlaku untuk semua pengguna setelah disimpan.</p>
       <div id="menuEditorRows"></div>
       <div class="menu-editor-actions">
         <button class="menu-save" type="button" onclick="saveMenuSettings()">SIMPAN UNTUK SEMUA</button>
@@ -195,21 +196,21 @@ let currentRequest=null;
 let pollStartedAt=0;
 const MENU_CONFIG_URL=API_URLS.KAP;
 const DEFAULT_MENU_ITEMS=[
- {key:'EDC',label:'EDC MERCHANT',icon:'▤',visible:true},
- {key:'QRIS',label:'QRIS',icon:'▦',visible:true},
- {key:'KERAGAAN_QRIS',label:'KERAGAAN QRIS',icon:'▣',visible:true},
- {key:'KERAGAAN_EDC',label:'KERAGAAN EDC',icon:'▤',visible:true},
- {key:'TABUNGAN',label:'TABUNGAN',icon:'▤',visible:true},
- {key:'GIRO',label:'GIRO',icon:'▥',visible:true},
- {key:'DEPOSITO',label:'DEPOSITO',icon:'▣',visible:true},
- {key:'PINJAMAN_SMALL',label:'PINJAMAN SMALL',icon:'◆',visible:true},
- {key:'PINJAMAN_MIKRO',label:'PINJAMAN MIKRO',icon:'↗',visible:true},
- {key:'KAP',label:'KAP',icon:'▤',visible:true},
- {key:'L11333',label:'L11333',icon:'▤',visible:true},
- {key:'GI405',label:'GI405',icon:'▤',visible:true},
- {key:'AVG_RINCIAN_UNIT',label:'AVG RINCIAN UNIT',icon:'▧',visible:true},
- {key:'AVG_KONSOLIDASI',label:'AVG KONSOLIDASI',icon:'▤',visible:true},
- {key:'AVG_SIMPANAN',label:'AVG SIMPANAN',icon:'▦',visible:true}
+ {key:'EDC',label:'EDC MERCHANT',icon:'credit-card',visible:true},
+ {key:'QRIS',label:'QRIS',icon:'qrcode',visible:true},
+ {key:'KERAGAAN_QRIS',label:'KERAGAAN QRIS',icon:'chart-bar',visible:true},
+ {key:'KERAGAAN_EDC',label:'KERAGAAN EDC',icon:'device-pos',visible:true},
+ {key:'TABUNGAN',label:'TABUNGAN',icon:'wallet',visible:true},
+ {key:'GIRO',label:'GIRO',icon:'building-bank',visible:true},
+ {key:'DEPOSITO',label:'DEPOSITO',icon:'pig-money',visible:true},
+ {key:'PINJAMAN_SMALL',label:'PINJAMAN SMALL',icon:'cash-banknote',visible:true},
+ {key:'PINJAMAN_MIKRO',label:'PINJAMAN MIKRO',icon:'briefcase',visible:true},
+ {key:'KAP',label:'KAP',icon:'database',visible:true},
+ {key:'L11333',label:'L11333',icon:'file-chart',visible:true},
+ {key:'GI405',label:'GI405',icon:'chart-line',visible:true},
+ {key:'AVG_RINCIAN_UNIT',label:'AVG RINCIAN UNIT',icon:'chart-bar',visible:true},
+ {key:'AVG_KONSOLIDASI',label:'AVG KONSOLIDASI',icon:'chart-dots',visible:true},
+ {key:'AVG_SIMPANAN',label:'AVG SIMPANAN',icon:'calendar-stats',visible:true}
 ];
 let menuItems=DEFAULT_MENU_ITEMS.map(x=>({...x}));
 
@@ -331,6 +332,11 @@ function loadMenuSettings(){
  });
 }
 
+function safeTablerIcon(value){
+ const cleaned=String(value||'').trim().toLowerCase().replace(/^ti\s+ti-/, '').replace(/^ti-/, '');
+ return /^[a-z0-9-]{1,60}$/.test(cleaned)?cleaned:'database';
+}
+
 function renderMenu(){
  const nav=document.getElementById('menuNav');
  nav.innerHTML='';
@@ -339,9 +345,11 @@ function renderMenu(){
   const b=document.createElement('button');
   b.type='button';b.id='menu'+item.key;b.className=item.key===currentMenu?'active':'';
   b.addEventListener('click',()=>selectMenu(item.key));
-  const icon=document.createElement('span');icon.className='menu-emoji';icon.textContent=item.icon||'▤';
+  const iconWrap=document.createElement('span');iconWrap.className='menu-icon-box';
+  const icon=document.createElement('i');icon.className='ti ti-'+safeTablerIcon(item.icon);icon.setAttribute('aria-hidden','true');
+  iconWrap.appendChild(icon);
   const label=document.createElement('span');label.className='menu-name';label.textContent=item.label||item.key;
-  b.append(icon,label);nav.appendChild(b);
+  b.append(iconWrap,label);nav.appendChild(b);
  });
 }
 
@@ -358,12 +366,17 @@ function renderMenuEditor(){
   const row=document.createElement('div');row.className='menu-edit-row';
   const key=document.createElement('div');key.className='key';key.textContent=item.key;
   const name=document.createElement('input');name.type='text';name.maxLength=35;name.value=item.label||item.key;name.setAttribute('aria-label','Nama '+item.key);name.dataset.field='label';
-  const icon=document.createElement('input');icon.type='text';icon.maxLength=4;icon.value=item.icon||'▤';icon.setAttribute('aria-label','Ikon '+item.key);icon.dataset.field='icon';
+  const iconWrap=document.createElement('div');iconWrap.className='icon-edit-wrap';
+  const icon=document.createElement('input');icon.type='text';icon.maxLength=60;icon.value=item.icon||'database';icon.placeholder='contoh: credit-card';icon.className='icon-input';icon.setAttribute('aria-label','Nama ikon Tabler '+item.key);icon.dataset.field='icon';
+  const iconPreview=document.createElement('span');iconPreview.className='icon-preview';
+  const previewGlyph=document.createElement('i');previewGlyph.className='ti ti-'+safeTablerIcon(icon.value);previewGlyph.setAttribute('aria-hidden','true');iconPreview.appendChild(previewGlyph);
+  icon.addEventListener('input',()=>{previewGlyph.className='ti ti-'+safeTablerIcon(icon.value);});
+  iconWrap.append(icon,iconPreview);
   const visible=document.createElement('input');visible.type='checkbox';visible.className='visible-toggle';visible.checked=item.visible!==false;visible.title='Tampilkan menu';visible.dataset.field='visible';
   const move=document.createElement('div');move.className='move';
   const up=document.createElement('button');up.type='button';up.textContent='↑';up.title='Geser ke atas';up.disabled=index===0;up.onclick=()=>moveMenuItem(index,-1);
   const down=document.createElement('button');down.type='button';down.textContent='↓';down.title='Geser ke bawah';down.disabled=index===menuItems.length-1;down.onclick=()=>moveMenuItem(index,1);
-  move.append(up,down);row.append(key,name,icon,visible,move);wrap.appendChild(row);
+  move.append(up,down);row.append(key,name,iconWrap,visible,move);wrap.appendChild(row);
   row.dataset.key=item.key;
  });
 }
@@ -375,7 +388,7 @@ function readMenuEditor(){
   const icon=row.querySelector('[data-field="icon"]');
   const visible=row.querySelector('[data-field="visible"]');
   item.label=(name.value.trim()||item.key).slice(0,35);
-  item.icon=(icon.value.trim()||'▤').slice(0,4);
+  item.icon=safeTablerIcon(icon.value.trim()||'database');
   item.visible=visible.checked;
  });
 }
