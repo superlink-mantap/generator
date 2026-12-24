@@ -99,6 +99,16 @@ h1{font:800 19px 'Plus Jakarta Sans',sans-serif;letter-spacing:-.45px;margin:0;c
         <span class="menu-name">QRIS</span>
       </button>
 
+      <!-- MENU BARU KERAGAAN QRIS -->
+      <button id="menuKERAGAAN_QRIS" onclick="selectMenu('KERAGAAN_QRIS')">
+        <svg viewBox="0 0 24 24">
+          <path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z"/>
+          <path d="M14 14h2v2h-2zM18 14h2v6h-6v-2"/>
+          <path d="M8 7h-2M17 7h-1M8 17H6"/>
+        </svg>
+        <span class="menu-name">KERAGAAN QRIS</span>
+      </button>
+
       <button id="menuTABUNGAN" onclick="selectMenu('TABUNGAN')">
         <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8M8 12h8M8 16h8"/></svg>
         <span class="menu-name">TABUNGAN</span>
@@ -240,6 +250,7 @@ h1{font:800 19px 'Plus Jakarta Sans',sans-serif;letter-spacing:-.45px;margin:0;c
 const API_URLS={
  EDC:'https://script.google.com/macros/s/AKfycbxDbCTF0oOjjrw3qImvPnZD9EbAZCMkCui7nTBrF0VNYosZGuX_W5oaAaTE5IvIDAiN/exec',
 
+ // ENDPOINT QRIS LAMA - TIDAK DIUBAH
  QRIS:'https://script.google.com/macros/s/AKfycbwgL_wpV9vPBCp5OytrQyqU1g0ttVyyawGfel5HKDXtnhT4EVzOJFA2VgGn6WaRwJX-3Q/exec',
 
  MASTER:'https://script.google.com/macros/s/AKfycbwSqGjnTEyZwuItohdBCvvjJQyjONcQeBAFSusxtZA8N9eNMiC0aoMF-XSMONoQNMpq/exec',
@@ -248,7 +259,8 @@ const API_URLS={
 
  PINJAMAN_MIKRO:'https://script.google.com/macros/s/AKfycbxC-vIZLJvx3BCPTlrwtXtINRJYqBkDD8_K6FegzVRHcxsWVp1VA0Z9_YKDx-_DFwzl/exec',
 
- KAP:'https://script.google.com/macros/s/AKfycbxydwQLRyksXH0FxH4-2MHiCkVLSaGSPPwYk9VW7w-UlOeyDz7Op_qVkJQWFR55FWFP/exec',
+ // BACKEND GABUNGAN TERMASUK KERAGAAN QRIS
+ KAP:'https://script.google.com/macros/s/AKfycbzWA9uLcTt6AwhvzDUGJu3mN_lGuwaiQdow7t380kgNHIf7_YSa6YELSV-62mFh1IZc/exec',
 
  AVG_SIMPANAN:'https://script.google.com/macros/s/AKfycbwdFNr3tO88YAvZuSYB27wdvvOPWUYv4jGlmz8MgD3_NPd8l8fBCxxZmIDQ9A9nJjM/exec'
 };
@@ -271,6 +283,15 @@ const configs={
   'Format yang didukung: CSV',
   '.csv'
  ],
+
+ // KONFIGURASI BARU KERAGAAN QRIS
+ KERAGAAN_QRIS:[
+  'GENERATOR KERAGAAN QRIS',
+  'Upload file CSV Keragaan QRIS untuk memperbarui database.',
+  'Format yang didukung: CSV (pemisah |)',
+  '.csv'
+ ],
+
  TABUNGAN:[
   'GENERATOR TABUNGAN (DI319)',
   'Upload file Excel DI319 untuk memperbarui master Tabungan.',
@@ -348,10 +369,19 @@ function apiFor(menu){
   return API_URLS.AVG_SIMPANAN;
  }
 
- if(['KAP','L11333','GI405','AVG_RINCIAN_UNIT','AVG_KONSOLIDASI'].includes(menu)){
+ // KERAGAAN QRIS MENGGUNAKAN BACKEND KAP
+ if([
+  'KAP',
+  'L11333',
+  'GI405',
+  'AVG_RINCIAN_UNIT',
+  'AVG_KONSOLIDASI',
+  'KERAGAAN_QRIS'
+ ].includes(menu)){
   return API_URLS.KAP;
  }
 
+ // QRIS LAMA TETAP MENGGUNAKAN ENDPOINT QRIS LAMA
  return API_URLS[menu];
 }
 
@@ -401,7 +431,7 @@ function handleFile(input){
  const ext=f.name.split('.').pop().toLowerCase();
 
  const allowed=
-  currentMenu==='QRIS'
+  currentMenu==='QRIS'||currentMenu==='KERAGAAN_QRIS'
    ? ['csv']
    : [
       'TABUNGAN',
@@ -519,6 +549,7 @@ async function startUpload(){
   }else{
    payload.fileData=base64;
    payload.masterType=currentMenu;
+
    if(currentMenu==='AVG_SIMPANAN')payload.targetSheet=targetSheet;
   }
 
@@ -613,9 +644,15 @@ function pollStatus(requestId,apiUrl,attempt){
    }
 
   }else{
+   // QRIS LAMA DAN KERAGAAN QRIS SAMA-SAMA MENGGUNAKAN
+   // POLA STATUS SUCCESS / ERROR
+   const isQRISGenerator=
+    currentMenu==='QRIS'||
+    currentMenu==='KERAGAAN_QRIS';
+
    if(
     status==='success'&&
-    (response.done===true||currentMenu==='QRIS')
+    (response.done===true||isQRISGenerator)
    ){
     finishSuccess(response.result||response);
     return;
@@ -623,7 +660,7 @@ function pollStatus(requestId,apiUrl,attempt){
 
    if(
     status==='error'&&
-    (response.done===true||currentMenu==='QRIS')
+    (response.done===true||isQRISGenerator)
    ){
     finishError(response.message||'Proses gagal di server.');
     return;
@@ -770,6 +807,7 @@ function resetButton(){
 function resetForm(){
  selectedFile=null;
  fileInput.value='';
+
  const sheetPicker=document.getElementById('avgSimpananSheet');
  if(sheetPicker)sheetPicker.value='';
 
