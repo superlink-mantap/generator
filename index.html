@@ -33,6 +33,10 @@ h1{font:800 19px 'Plus Jakarta Sans',sans-serif;letter-spacing:-.45px;margin:0;c
 .panel-symbol svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .panel-title{font:800 13px 'Plus Jakarta Sans',sans-serif;color:#203b54;margin:1px 0 4px}
 .panel-desc{font-size:11px;color:var(--muted);line-height:1.6;margin:0}
+.sheet-select-wrap{display:none;margin:0 0 13px}
+.sheet-select-wrap label{display:block;margin-bottom:6px;font-size:10px;font-weight:800;color:#52677a}
+.sheet-select-wrap select{width:100%;padding:11px 12px;border:1px solid #d8e2eb;border-radius:9px;background:#fff;color:#203246;font:600 12px 'DM Sans',sans-serif;outline:none}
+.sheet-select-wrap select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(23,109,167,.1)}
 .upload-area{display:flex;min-height:142px;align-items:center;justify-content:center;flex-direction:column;text-align:center;border:1.5px dashed #cbd8e3;border-radius:13px;background:#fafcfe;padding:20px;cursor:pointer;transition:.18s}
 .upload-area:hover,.upload-area.drag{border-color:var(--blue);background:#f3f9fd}
 .upload-icon{width:38px;height:38px;border-radius:12px;background:#eaf4fb;color:var(--blue);display:grid;place-items:center;margin-bottom:10px}
@@ -152,6 +156,15 @@ h1{font:800 19px 'Plus Jakarta Sans',sans-serif;letter-spacing:-.45px;margin:0;c
         </svg>
         <span class="menu-name">AVG KONSOLIDASI</span>
       </button>
+
+      <button id="menuAVG_SIMPANAN" onclick="selectMenu('AVG_SIMPANAN')">
+        <svg viewBox="0 0 24 24">
+          <path d="M4 5h16v14H4z"/>
+          <path d="M8 9h8M8 13h8M8 17h5"/>
+          <path d="M17 3v5M14.5 5.5h5"/>
+        </svg>
+        <span class="menu-name">AVG SIMPANAN</span>
+      </button>
     </nav>
 
     <section class="panel">
@@ -166,6 +179,29 @@ h1{font:800 19px 'Plus Jakarta Sans',sans-serif;letter-spacing:-.45px;margin:0;c
           <div class="panel-title" id="panelTitle">GENERATOR EDC MERCHANT</div>
           <p class="panel-desc" id="panelDesc">Upload file master EDC Merchant untuk memperbarui database.</p>
         </div>
+      </div>
+
+      <div class="sheet-select-wrap" id="avgSimpananSheetWrap">
+        <label for="avgSimpananSheet">PILIH SHEET TUJUAN (0–31)</label>
+        <select id="avgSimpananSheet">
+          <option value="">Pilih sheet tujuan</option>
+          <option value="0">Sheet 0</option><option value="1">Sheet 1</option>
+          <option value="2">Sheet 2</option><option value="3">Sheet 3</option>
+          <option value="4">Sheet 4</option><option value="5">Sheet 5</option>
+          <option value="6">Sheet 6</option><option value="7">Sheet 7</option>
+          <option value="8">Sheet 8</option><option value="9">Sheet 9</option>
+          <option value="10">Sheet 10</option><option value="11">Sheet 11</option>
+          <option value="12">Sheet 12</option><option value="13">Sheet 13</option>
+          <option value="14">Sheet 14</option><option value="15">Sheet 15</option>
+          <option value="16">Sheet 16</option><option value="17">Sheet 17</option>
+          <option value="18">Sheet 18</option><option value="19">Sheet 19</option>
+          <option value="20">Sheet 20</option><option value="21">Sheet 21</option>
+          <option value="22">Sheet 22</option><option value="23">Sheet 23</option>
+          <option value="24">Sheet 24</option><option value="25">Sheet 25</option>
+          <option value="26">Sheet 26</option><option value="27">Sheet 27</option>
+          <option value="28">Sheet 28</option><option value="29">Sheet 29</option>
+          <option value="30">Sheet 30</option><option value="31">Sheet 31</option>
+        </select>
       </div>
 
       <label class="upload-area" id="dropArea" for="fileInput">
@@ -212,7 +248,9 @@ const API_URLS={
 
  PINJAMAN_MIKRO:'https://script.google.com/macros/s/AKfycbzkI4JHXgV0ZAEdj1aMPXtDvEkYgnxmuV1Z-IuIBH1o3Dtj79Ao4gx3MOVY99Vxh0F9/exec',
 
- KAP:'https://script.google.com/macros/s/AKfycbxydwQLRyksXH0FxH4-2MHiCkVLSaGSPPwYk9VW7w-UlOeyDz7Op_qVkJQWFR55FWFP/exec'
+ KAP:'https://script.google.com/macros/s/AKfycbxydwQLRyksXH0FxH4-2MHiCkVLSaGSPPwYk9VW7w-UlOeyDz7Op_qVkJQWFR55FWFP/exec',
+
+ AVG_SIMPANAN:'https://script.google.com/macros/s/AKfycbynn0K56FFM4NigykH6BR7-RZZUR3Objscxue-u0SOILoPLSqD85hlM_3J_bJ6thNkJ/exec'
 };
 
 let currentMenu='EDC';
@@ -292,12 +330,22 @@ const configs={
   'Upload file Excel Uker Report Daily Average Simpanan Harian untuk memperbarui sheet Avg_Konsolidasi.',
   'Format yang didukung: Excel XLSX',
   '.xlsx'
+ ],
+ AVG_SIMPANAN:[
+  'GENERATOR AVG SIMPANAN',
+  'Pilih sheet tujuan 0 sampai 31, lalu upload file Excel Uker Report Daily Average Simpanan.',
+  'Format yang didukung: Excel XLS atau XLSX',
+  '.xlsx,.xls'
  ]
 };
 
 function apiFor(menu){
  if(['TABUNGAN','GIRO','DEPOSITO'].includes(menu)){
   return API_URLS.MASTER;
+ }
+
+ if(menu==='AVG_SIMPANAN'){
+  return API_URLS.AVG_SIMPANAN;
  }
 
  if(['KAP','L11333','GI405','AVG_RINCIAN_UNIT','AVG_KONSOLIDASI'].includes(menu)){
@@ -335,6 +383,7 @@ function selectMenu(menu){
  document.getElementById('panelDesc').textContent=c[1];
  document.getElementById('uploadInfo').textContent=c[2];
  document.getElementById('fileInput').accept=c[3];
+ document.getElementById('avgSimpananSheetWrap').style.display=menu==='AVG_SIMPANAN'?'block':'none';
 
  resetForm();
 }
@@ -364,7 +413,8 @@ function handleFile(input){
       'L11333',
       'GI405',
       'AVG_RINCIAN_UNIT',
-      'AVG_KONSOLIDASI'
+      'AVG_KONSOLIDASI',
+      'AVG_SIMPANAN'
      ].includes(currentMenu)
       ? ['xlsx','xls']
       : ['csv','xls','xlsx'];
@@ -421,6 +471,12 @@ async function startUpload(){
 
  if(currentRequest)return;
 
+ const targetSheet=currentMenu==='AVG_SIMPANAN' ? document.getElementById('avgSimpananSheet').value : '';
+ if(currentMenu==='AVG_SIMPANAN' && targetSheet===''){
+  alert('Silakan pilih sheet tujuan AVG SIMPANAN terlebih dahulu.');
+  return;
+ }
+
  const apiUrl=apiFor(currentMenu);
 
  if(!apiUrl){
@@ -463,6 +519,7 @@ async function startUpload(){
   }else{
    payload.fileData=base64;
    payload.masterType=currentMenu;
+   if(currentMenu==='AVG_SIMPANAN')payload.targetSheet=targetSheet;
   }
 
   submitUpload(apiUrl,payload);
@@ -713,6 +770,8 @@ function resetButton(){
 function resetForm(){
  selectedFile=null;
  fileInput.value='';
+ const sheetPicker=document.getElementById('avgSimpananSheet');
+ if(sheetPicker)sheetPicker.value='';
 
  document.getElementById('fileName').textContent='Belum ada file dipilih';
  document.getElementById('progressBox').style.display='none';
